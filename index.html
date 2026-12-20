@@ -797,6 +797,14 @@ input.name{width:100%;border:2px dashed var(--line);border-radius:16px;backgroun
 .ymach.charge .ybody{animation:ymshake .09s linear infinite}
 .ymach.boing .ypist{transition:transform .08s cubic-bezier(.2,2,.4,1)}
 @keyframes ymshake{50%{transform:translateX(1.5px) rotate(1deg)}}
+/* ===== 搬家 ===== */
+.ib.mv{width:auto;padding:0 14px 0 10px;border-radius:99px;display:flex;align-items:center;gap:4px;font-size:15px}
+.ib.mv svg{width:22px;height:22px}
+.tools{display:flex;gap:8px;align-items:center}
+.mvtabs{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.mvtip{margin:0 0 10px;font-size:15px;line-height:1.7}
+.mvcode{height:110px!important;font-size:13px!important;word-break:break-all;font-family:ui-monospace,monospace}
+.mvok{min-height:1.4em;margin:12px 0 0;text-align:center;color:var(--pink);font-size:15px}
 @media (min-width:560px){.app{padding-top:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
@@ -809,6 +817,9 @@ input.name{width:100%;border:2px dashed var(--line);border-radius:16px;backgroun
       <p id="sub">歡迎回到小窩</p>
     </div>
     <div class="tools">
+      <button class="ib mv" id="mvBtn" aria-label="搬家">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9l9-4 9 4v9l-9 4-9-4z" fill="#ffe7a8"/><path d="M3 9l9 4 9-4M12 13v9"/><path d="M7.5 7l9 4" stroke-width="1.4"/></svg><span>搬家</span>
+      </button>
       <button class="ib" id="sfxBtn" aria-pressed="true" aria-label="音效">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
       </button>
@@ -4880,6 +4891,67 @@ function bird() {
 }
 
 buddyImg.src = src(has(S.comp) ? S.comp : 'p09');
+/* ===== 搬家：把整個小窩（企鵝、小魚乾、教室…）打包成一串密碼，貼到另一個網址或另一支手機就搬過去 ===== */
+const MV_HEAD = '企鵝搬家碼:';
+function mvHash(t) { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) >>> 0; return h.toString(36); }
+function mvB64(u) { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function mvUnB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+const mvPipe = async (u, T) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+async function mvPack() {
+  save(); const json = JSON.stringify(S); let u = new TextEncoder().encode(json), z = '0';
+  if (window.CompressionStream) try { u = await mvPipe(u, CompressionStream); z = '1'; } catch (e) {}
+  return MV_HEAD + z + mvHash(json) + '.' + mvB64(u);
+}
+async function mvUnpack(text) {
+  const i = text.indexOf(MV_HEAD); if (i < 0) throw 0;
+  const m = text.slice(i + MV_HEAD.length).replace(/\s+/g, '').match(/^([01])([0-9a-z]+)\.([A-Za-z0-9_-]+)/); if (!m) throw 0;
+  let u = mvUnB64(m[3]); if (m[1] === '1') u = await mvPipe(u, DecompressionStream);
+  const json = new TextDecoder().decode(u); if (mvHash(json) !== m[2]) throw 0;
+  const o = JSON.parse(json); if (!o || !Array.isArray(o.un)) throw 0;
+  return o;
+}
+function moveSheet(tab) {
+  open(`<h2>搬家</h2><p class="sub">把整個小窩（企鵝、小魚乾、衣服、教室…）搬到另一個網址或另一支手機。原本這裡的不會不見。</p>
+    <div class="mvtabs"><button class="btn${tab === 'in' ? ' ghost' : ''}" data-mt="out">搬出去</button><button class="btn${tab === 'in' ? '' : ' ghost'}" data-mt="in">搬進來</button></div><div id="mvBox"></div>`);
+  body.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => moveSheet(b.dataset.mt));
+  tab === 'in' ? mvIn() : mvOut();
+}
+async function mvOut() {
+  const box = $('mvBox'); box.innerHTML = '<p class="mvtip">打包中…</p>';
+  const code = await mvPack();
+  box.innerHTML = `<p class="mvtip">① 按「複製」，把搬家密碼複製起來<br>② 打開新家的網址，按右上角「搬家」→「搬進來」，貼上就好！</p>
+    <textarea class="mvcode" id="mvCode" readonly aria-label="搬家密碼"></textarea><div class="row"><button class="btn" id="mvCopy">複製</button></div><p class="mvok" id="mvMsg"></p>`;
+  const ta = $('mvCode'); ta.value = code;
+  $('mvCopy').onclick = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {}
+    if (!ok) { ta.focus(); ta.select(); ta.setSelectionRange(0, code.length); try { ok = document.execCommand('copy'); } catch (e) {} }
+    $('mvMsg').textContent = ok ? '複製好了！去新家貼上吧' : '請長按上面的框框 →「全選」→「複製」';
+    if (ok && S.sfx) sfx.soft();
+  };
+}
+function mvIn() {
+  $('mvBox').innerHTML = `<p class="mvtip">把舊家複製的搬家密碼貼在下面，再按「搬進來」。</p>
+    <textarea class="mvcode" id="mvPaste" placeholder="長按這裡 →「貼上」" aria-label="貼上搬家密碼"></textarea><div class="row" id="mvRow"><button class="btn" id="mvGo">搬進來</button></div><p class="mvok" id="mvMsg"></p>`;
+  $('mvGo').onclick = async () => {
+    let o;
+    try { o = await mvUnpack($('mvPaste').value); } catch (e) { $('mvMsg').textContent = '密碼好像不完整，回舊家再複製一次試試看'; return; }
+    const who = o.pet && o.pet.born && o.pet.name ? '「' + esc(o.pet.name) + '」' : '小窩';
+    $('mvMsg').textContent = '';
+    $('mvRow').innerHTML = `<p class="mvtip" style="width:100%;text-align:center">找到${who}了！搬進來以後，這裡現在的小窩會換成搬來的這一個。</p><button class="btn" id="mvYes">好，搬進來</button><button class="btn ghost" id="mvNo">先不要</button>`;
+    $('mvNo').onclick = () => close();
+    $('mvYes').onclick = () => {
+      o._moved = 1;
+      try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { $('mvMsg').textContent = '這支手機的空間好像不太夠，整理一下再試試看'; return; }
+      const real = Storage.prototype.setItem;   /* 重新整理之前，別讓舊的小窩又存回去 */
+      Storage.prototype.setItem = function (k, v) { if (k !== KEY) real.call(this, k, v); };
+      $('mvRow').innerHTML = ''; $('mvMsg').textContent = '搬好了！小窩整理中…';
+      setTimeout(() => location.reload(), 900);
+    };
+  };
+}
+$('mvBtn').onclick = () => { audio(); moveSheet('out'); };
+if (S._moved) { delete S._moved; save(); setTimeout(() => toast(P.born ? pname() + '：我搬到新家了！' : '搬到新家了！'), 900); }
 syncSound(); drawWarm(); schedulePeek(); initPet();
 }
 </script>
