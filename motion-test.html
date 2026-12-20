@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晃動測試</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,sans-serif;background:#fff1f4;color:#7a5a50;text-align:center;padding:20px;box-sizing:border-box}
+h1{font-size:22px;margin:0}
+#num{font-size:84px;font-weight:700;color:#e98a9f;min-height:100px}
+#bar{width:80%;max-width:320px;height:16px;border-radius:99px;background:#f6dde3;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#e98a9f;transition:width .08s}
+#msg{font-size:18px;line-height:1.6}
+button{font:inherit;font-size:18px;padding:12px 28px;border:0;border-radius:99px;background:#e98a9f;color:#fff}
+a{color:#e98a9f}
+</style>
+</head>
+<body>
+<h1>手機晃動測試</h1>
+<div id="num">–</div>
+<div id="bar"><i id="fill"></i></div>
+<p id="msg">按下面的按鈕，然後晃一晃手機</p>
+<button id="go">開始</button>
+<p><a href="./">回到遊戲</a></p>
+<script>
+const num = document.getElementById('num'), fill = document.getElementById('fill'), msg = document.getElementById('msg');
+let got = false, peak = 0;
+function on(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x == null) return;
+  const d = Math.abs(Math.hypot(a.x, a.y || 0, a.z || 0) - 9.81);
+  if (!got) { got = true; msg.textContent = '讀得到！晃得越大力，數字越大 🎉'; }
+  peak = Math.max(peak * .92, d);
+  num.textContent = peak.toFixed(1);
+  fill.style.width = Math.min(100, peak / 20 * 100) + '%';
+}
+document.getElementById('go').onclick = () => {
+  if (!window.DeviceMotionEvent) { msg.textContent = '這個瀏覽器不支援讀手機晃動'; return; }
+  addEventListener('devicemotion', on);
+  const p = DeviceMotionEvent.requestPermission;
+  if (typeof p === 'function') p().then(r => { if (r !== 'granted') msg.textContent = '要按「允許」才讀得到喔，重新整理再試一次'; }).catch(() => {});
+  msg.textContent = '晃一晃手機…';
+  setTimeout(() => { if (!got) msg.textContent = '還是讀不到。如果是在 LINE 或其他 App 裡打開的，請改用 Chrome 或 Safari 打開這個網址'; }, 3000);
+};
+</script>
+</body>
+</html>
