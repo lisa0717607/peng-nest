@@ -2601,10 +2601,13 @@ const GAMES = {
     layer('wname').textContent = road.name;
     let held = false, dist = 0, next = 170, thing = null, tx = 0, found = 0, asking = false;
     const seen = {};
+    /* 手機拿著走路或上下晃，也會往前走（讀得到動作感應才有） */
+    let walkUntil = 0, stepAt = 0, mHint = false;
+    const goHint = w => motionLive ? '手機拿著走路或上下晃，牠就會' + (w ? '繼續' : '') + '往前走' : '按住畫面，' + (w ? '繼續' : '帶牠') + '往前走';
     const W = () => g.el.clientWidth;
     const score = () => gScore(g, '走了 ' + Math.floor(dist / 28) + ' 步・發現 ' + found + ' 個');
     const stand = () => { held = false; g.pet.classList.remove('walking'); };
-    const later = () => { next = dist + 170 + Math.random() * 150; gHint('按住畫面，繼續往前走'); };
+    const later = () => { next = dist + 170 + Math.random() * 150; gHint(goHint(1)); };
     const meet = () => {   /* 路上遇到肚子餓的朋友 */
       const id = pick(Object.keys(JOBS)), who = JOBS[id], n = S.bag.berry, box = document.createElement('div');
       asking = true; stand(); box.className = 'wask';
@@ -2655,8 +2658,9 @@ const GAMES = {
     gEvery(g, () => {
       const now = Date.now(), dt = Math.min(.05, (now - last) / 1000); last = now;
       const stopped = asking || (thing && thing.classList.contains('here'));
-      g.pet.classList.toggle('walking', held && !stopped);
-      if (!held || stopped) return;
+      const going = held || now < walkUntil;
+      g.pet.classList.toggle('walking', going && !stopped);
+      if (!going || stopped) return;
       dist += 110 * dt;
       hills.style.backgroundPositionX = -dist * .35 + 'px, ' + (90 - dist * .2) + 'px'; path.style.backgroundPositionX = -dist + 'px';
       deco.style.backgroundPositionX = -dist * .6 + 'px';
@@ -2677,7 +2681,15 @@ const GAMES = {
       }
       if (Math.floor(dist / 28) !== steps) { steps = Math.floor(dist / 28); score(); if (S.sfx && steps % 2 === 0) tone(220 + (steps % 4) * 25, 0, .08, 'sine', .06); }
     }, 16);
-    score(); gHint('按住畫面，帶牠往前走'); talk(road.hello); g.el.focus();
+    const onStep = dev => {
+      if (G !== g) return;
+      const here = asking || (thing && thing.classList.contains('here'));
+      if (!mHint) { mHint = true; if (!here) gHint(goHint(dist > 0)); }
+      const now = Date.now();
+      if (dev > 1.8 && now - stepAt > 280) { stepAt = now; walkUntil = now + 700; g.touched = true; }
+    };
+    motionOn(onStep); g.end = () => { if (motionFn === onStep) motionFn = null; };
+    score(); gHint(goHint(0)); talk(road.hello); g.el.focus();
   },
 
   /* 翻牌對對碰：翻開兩張一樣的就收起來。3×3 中間有一顆幸運星；簡單版先偷看，難的版本圖案長得很像 */
