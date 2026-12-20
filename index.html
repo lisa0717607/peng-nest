@@ -4892,7 +4892,7 @@ function bird() {
 
 buddyImg.src = src(has(S.comp) ? S.comp : 'p09');
 /* ===== 搬家：把整個小窩（企鵝、小魚乾、教室…）打包成一串密碼，貼到另一個網址或另一支手機就搬過去 ===== */
-const MV_HEAD = '企鵝搬家碼:';
+const MV_HEAD = '企鵝搬家碼:', NEWHOME = 'https://lisa0717607.github.io/peng-nest/';
 function mvHash(t) { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) >>> 0; return h.toString(36); }
 function mvB64(u) { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function mvUnB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
@@ -4902,14 +4902,17 @@ async function mvPack() {
   if (window.CompressionStream) try { u = await mvPipe(u, CompressionStream); z = '1'; } catch (e) {}
   return MV_HEAD + z + mvHash(json) + '.' + mvB64(u);
 }
-async function mvUnpack(text) {
-  const i = text.indexOf(MV_HEAD); if (i < 0) throw 0;
-  const m = text.slice(i + MV_HEAD.length).replace(/\s+/g, '').match(/^([01])([0-9a-z]+)\.([A-Za-z0-9_-]+)/); if (!m) throw 0;
-  let u = mvUnB64(m[3]); if (m[1] === '1') u = await mvPipe(u, DecompressionStream);
-  const json = new TextDecoder().decode(u); if (mvHash(json) !== m[2]) throw 0;
-  const o = JSON.parse(json); if (!o || !Array.isArray(o.un)) throw 0;
+async function mvUnpack(text) {   /* 出錯會丟出原因：head 不是密碼、cut 少一截、old 瀏覽器太舊 */
+  const i = text.indexOf(MV_HEAD); if (i < 0) throw 'head';
+  const m = text.slice(i + MV_HEAD.length).replace(/\s+/g, '').match(/^([01])([0-9a-z]+)\.([A-Za-z0-9_-]+)/); if (!m) throw 'cut';
+  let u; try { u = mvUnB64(m[3]); } catch (e) { throw 'cut'; }
+  if (m[1] === '1') { if (!window.DecompressionStream) throw 'old'; try { u = await mvPipe(u, DecompressionStream); } catch (e) { throw 'cut'; } }
+  const json = new TextDecoder().decode(u); if (mvHash(json) !== m[2]) throw 'cut';
+  const o = JSON.parse(json); if (!o || !Array.isArray(o.un)) throw 'cut';
   return o;
 }
+const MV_ERR = {head: '這好像不是搬家密碼喔。要貼「企鵝搬家碼:」開頭的那一整串', cut: '密碼好像少了一截。回舊家按「複製」再複製一次，整串貼過來試試看', old: '這個瀏覽器有點舊，請用 Chrome 打開新家再試一次'};
+const mvStoreOk = () => { try { localStorage.setItem('mv-test', '1'); localStorage.removeItem('mv-test'); return true; } catch (e) { return false; } };
 function moveSheet(tab) {
   open(`<h2>搬家</h2><p class="sub">把整個小窩（企鵝、小魚乾、衣服、教室…）搬到另一個網址或另一支手機。原本這裡的不會不見。</p>
     <div class="mvtabs"><button class="btn${tab === 'in' ? ' ghost' : ''}" data-mt="out">搬出去</button><button class="btn${tab === 'in' ? '' : ' ghost'}" data-mt="in">搬進來</button></div><div id="mvBox"></div>`);
@@ -4918,40 +4921,61 @@ function moveSheet(tab) {
 }
 async function mvOut() {
   const box = $('mvBox'); box.innerHTML = '<p class="mvtip">打包中…</p>';
-  const code = await mvPack();
-  box.innerHTML = `<p class="mvtip">① 按「複製」，把搬家密碼複製起來<br>② 打開新家的網址，按右上角「搬家」→「搬進來」，貼上就好！</p>
-    <textarea class="mvcode" id="mvCode" readonly aria-label="搬家密碼"></textarea><div class="row"><button class="btn" id="mvCopy">複製</button></div><p class="mvok" id="mvMsg"></p>`;
+  const code = await mvPack(), here = location.href.startsWith(NEWHOME);
+  box.innerHTML = (here ? '' : `<p class="mvtip"><b>最簡單：</b>按下面的按鈕，會打開新家，直接搬過去。</p><div class="row" style="margin-top:0"><button class="btn" id="mvDirect">直接搬到新家</button></div><p class="mvok" id="mvMsg2"></p><p class="mvtip" style="margin-top:14px"><b>打不開的話：</b></p>`)
+    + `<p class="mvtip">① 按「複製」，把搬家密碼複製起來<br>② 打開新家的網址，按右上角「搬家」→「搬進來」，貼上就好！</p>
+    <textarea class="mvcode" id="mvCode" readonly aria-label="搬家密碼"></textarea><div class="row"><button class="btn${here ? '' : ' ghost'}" id="mvCopy">複製</button></div><p class="mvok" id="mvMsg"></p>`;
   const ta = $('mvCode'); ta.value = code;
+  if (!here) $('mvDirect').onclick = () => {
+    let w = null; try { w = window.open(NEWHOME + '#mv=' + encodeURIComponent(code.slice(MV_HEAD.length)), '_blank'); } catch (e) {}
+    $('mvMsg2').textContent = w ? '新家打開了，在新家按「好，搬進來」就好！' : '這裡打不開新視窗，請用下面「複製」的方法';
+  };
   $('mvCopy').onclick = async () => {
     let ok = false;
     try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {}
-    if (!ok) { ta.focus(); ta.select(); ta.setSelectionRange(0, code.length); try { ok = document.execCommand('copy'); } catch (e) {} }
+    if (!ok) { ta.focus(); ta.select(); ta.setSelectionRange(0, code.length); try { ok = document.execCommand('copy'); } catch (e) {} ta.blur(); }
     $('mvMsg').textContent = ok ? '複製好了！去新家貼上吧' : '請長按上面的框框 →「全選」→「複製」';
     if (ok && S.sfx) sfx.soft();
   };
 }
 function mvIn() {
-  $('mvBox').innerHTML = `<p class="mvtip">把舊家複製的搬家密碼貼在下面，再按「搬進來」。</p>
-    <textarea class="mvcode" id="mvPaste" placeholder="長按這裡 →「貼上」" aria-label="貼上搬家密碼"></textarea><div class="row" id="mvRow"><button class="btn" id="mvGo">搬進來</button></div><p class="mvok" id="mvMsg"></p>`;
+  $('mvBox').innerHTML = `<p class="mvtip">把舊家複製的搬家密碼貼在下面，再按「搬進來」。</p><p class="mvok" id="mvMsg" style="margin:0 0 8px"></p>
+    <textarea class="mvcode" id="mvPaste" placeholder="長按這裡 →「貼上」" aria-label="貼上搬家密碼"></textarea><div class="row"><button class="btn" id="mvGo">搬進來</button></div>`;
   $('mvGo').onclick = async () => {
-    let o;
-    try { o = await mvUnpack($('mvPaste').value); } catch (e) { $('mvMsg').textContent = '密碼好像不完整，回舊家再複製一次試試看'; return; }
-    const who = o.pet && o.pet.born && o.pet.name ? '「' + esc(o.pet.name) + '」' : '小窩';
-    $('mvMsg').textContent = '';
-    $('mvRow').innerHTML = `<p class="mvtip" style="width:100%;text-align:center">找到${who}了！搬進來以後，這裡現在的小窩會換成搬來的這一個。</p><button class="btn" id="mvYes">好，搬進來</button><button class="btn ghost" id="mvNo">先不要</button>`;
-    $('mvNo').onclick = () => close();
-    $('mvYes').onclick = () => {
-      o._moved = 1;
-      try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { $('mvMsg').textContent = '這支手機的空間好像不太夠，整理一下再試試看'; return; }
-      const real = Storage.prototype.setItem;   /* 重新整理之前，別讓舊的小窩又存回去 */
-      Storage.prototype.setItem = function (k, v) { if (k !== KEY) real.call(this, k, v); };
-      $('mvRow').innerHTML = ''; $('mvMsg').textContent = '搬好了！小窩整理中…';
-      setTimeout(() => location.reload(), 900);
-    };
+    const ta = $('mvPaste'), text = ta.value; ta.blur();   /* 先把鍵盤收起來，才看得到下一步 */
+    if (!text.trim()) { $('mvMsg').textContent = '框框裡還是空的喔，長按框框 →「貼上」'; return; }
+    let o; try { o = await mvUnpack(text); } catch (e) { $('mvMsg').textContent = MV_ERR[e] || MV_ERR.cut; $('mvMsg').scrollIntoView({block: 'center'}); return; }
+    mvFound(o);
   };
+}
+function mvFound(o) {
+  const who = o.pet && o.pet.born && o.pet.name ? '「' + esc(o.pet.name) + '」' : '你的小窩';
+  if (!P.born) return mvApply(o, who);   /* 這裡還沒養企鵝，直接搬進來 */
+  $('mvBox').innerHTML = `<p class="mvtip" style="text-align:center;font-size:17px">找到${who}了！</p><p class="mvtip" style="text-align:center">搬進來以後，這裡現在的小窩會換成搬來的這一個。</p>
+    <div class="row"><button class="btn" id="mvYes">好，搬進來</button><button class="btn ghost" id="mvNo">先不要</button></div><p class="mvok" id="mvMsg"></p>`;
+  $('mvBox').scrollIntoView({block: 'center'});
+  $('mvNo').onclick = () => close();
+  $('mvYes').onclick = () => mvApply(o, who);
+}
+function mvApply(o, who) {
+  if (!mvStoreOk()) { $('mvBox').innerHTML = `<p class="mvtip" style="text-align:center">這個視窗沒辦法存東西。請直接用 Chrome 打開<br><b>${NEWHOME}</b><br>再搬一次。</p>`; return; }
+  o._moved = 1;
+  try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { $('mvBox').innerHTML = '<p class="mvtip" style="text-align:center">這支手機的空間好像不太夠，整理一下再試試看</p>'; return; }
+  const real = Storage.prototype.setItem;   /* 重新整理之前，別讓舊的小窩又存回去 */
+  Storage.prototype.setItem = function (k, v) { if (k !== KEY) real.call(this, k, v); };
+  $('mvBox').innerHTML = `<p class="mvtip" style="text-align:center;font-size:17px">${who}搬好了！小窩整理中…</p>`;
+  setTimeout(() => location.reload(), 1000);
 }
 $('mvBtn').onclick = () => { audio(); moveSheet('out'); };
 if (S._moved) { delete S._moved; save(); setTimeout(() => toast(P.born ? pname() + '：我搬到新家了！' : '搬到新家了！'), 900); }
+if (location.hash.startsWith('#mv=')) {   /* 從舊家按「直接搬到新家」打開的 */
+  const code = MV_HEAD + decodeURIComponent(location.hash.slice(4));
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  setTimeout(async () => {
+    moveSheet('in');
+    try { mvFound(await mvUnpack(code)); } catch (e) { $('mvMsg').textContent = MV_ERR[e] || MV_ERR.cut; }
+  }, 700);
+}
 syncSound(); drawWarm(); schedulePeek(); initPet();
 }
 </script>
