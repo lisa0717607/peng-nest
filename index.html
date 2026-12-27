@@ -604,6 +604,11 @@ input.name{width:100%;border:2px dashed var(--line);border-radius:16px;backgroun
 .schoolcard .pcbox{height:50px}
 .schoolcard .pcbox img{width:100%;height:100%;object-fit:contain}
 .schoolcard em{background:#6fae8f}
+.traincard{background:linear-gradient(100deg,#ffe9c9,#ffd9d6);padding-top:4px;padding-bottom:4px}
+.traincard .pcbox{height:50px}
+.traincard .pcbox img{width:100%;height:100%;object-fit:contain}
+.traincard em{background:#e58f6f}
+a.petcard{text-decoration:none}
 .school{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;max-width:500px;margin:0 auto;background:var(--bg);color:var(--ink);user-select:none;-webkit-user-select:none}
 .stitle{flex:1;min-width:0;background:var(--card);border-radius:18px;padding:5px 14px 7px;box-shadow:0 3px 0 var(--line);display:flex;flex-direction:column;line-height:1.35}
 .stitle b{font-weight:400;font-size:18px}
@@ -844,6 +849,7 @@ input.name{width:100%;border:2px dashed var(--line);border-radius:16px;backgroun
 
   <button class="petcard" id="petCard"><i class="pcbox"><i class="pbody"><img class="face" id="pcImg" src="img/egg_egg.webp" alt=""></i></i><span><b id="pcName">企鵝蛋</b><small id="pcSub"></small></span><em>進去照顧</em></button>
   <button class="petcard schoolcard" id="schoolCard"><i class="pcbox"><img src="img/v_sakura_b.webp" alt=""></i><span><b>企鵝教室</b><small id="scSub">小朋友們在等老師</small></span><em>進教室</em></button>
+  <a class="petcard traincard" id="trainCard" href="https://claude.ai/artifact/2xbtVLZDmNADvkEecmoPFD" target="_blank" rel="noopener"><i class="pcbox"><img src="img/i_train.webp" alt=""></i><span><b>企鵝環島列車</b><small>搭火車，看台灣的風景</small></span><em>去搭車</em></a>
 
   <section class="warm">
     <div class="wl"><span>溫暖值</span><b id="wn">0 / 20</b></div>
