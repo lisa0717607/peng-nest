@@ -268,6 +268,9 @@ textarea{width:100%;height:100%;resize:none;border:2px dashed var(--line);border
 .wardview .pbody.xmas{height:190px}
 .sleigh{position:absolute;right:2%;bottom:24%;width:36%;max-width:170px;border:0;background:none;padding:0;z-index:1;pointer-events:auto;filter:drop-shadow(0 6px 5px #0003)}
 .sleigh img{width:100%;display:block}
+.sleigh.boing img{animation:boing .5s ease-out;transform-origin:50% 100%}
+@keyframes boing{30%{transform:scale(1.06,.92)}60%{transform:scale(.96,1.06)}}
+.sleigh.cloudlamp,.sleigh.plant{width:25%}.sleigh.shelf,.sleigh.fishbowl,.sleigh.radio,.sleigh.fishpillow,.sleigh.sheepdoll{width:28%}
 .hscene.playing .sleigh{display:none}
 .wardview .pbody.job{height:200px}
 .pcbox .pbody.job{aspect-ratio:1}
@@ -324,21 +327,16 @@ textarea{width:100%;height:100%;resize:none;border:2px dashed var(--line);border
 .dpads button{height:72px;border:0;border-radius:20px;background:var(--c);color:#fff;font:inherit;font-size:36px;box-shadow:0 4px 0 #0000001f;touch-action:none;user-select:none;-webkit-user-select:none}
 .dpads button:active{transform:translateY(3px);box-shadow:none}
 .hscene.dm #hb,.hscene.dm .hb{display:none}
-.game.walk{background:linear-gradient(#cfeaff,#eef8ff 55%,#fff6fa)}
+.game.walk{background:#a9dcff}
 .game.walk .gpet{left:34%;bottom:12%}
-.whills,.wpath{position:absolute;left:0;right:0;pointer-events:none}
-.whills{bottom:18%;height:34%;background:radial-gradient(ellipse 110px 90px at 50% 100%,#d9efd2 98%,#0000) 0 100%/190px 100% repeat-x,radial-gradient(ellipse 80px 130px at 50% 100%,#c5e6c4 98%,#0000) 90px 100%/300px 100% repeat-x}
-.wpath{bottom:0;height:19%;background:repeating-linear-gradient(90deg,var(--p1,#f3d9b8) 0 34px,var(--p2,#f8e6cc) 34px 70px);border-top:8px solid var(--edge,#bfe0b0)}
-.game.walk .whills{background:radial-gradient(ellipse 110px 90px at 50% 100%,var(--h1,#d9efd2) 98%,#0000) 0 100%/190px 100% repeat-x,radial-gradient(ellipse 80px 130px at 50% 100%,var(--h2,#c5e6c4) 98%,#0000) 90px 100%/300px 100% repeat-x}
-/* 散步的路線：遠方天空、路邊風景、飄下來的東西 */
-.wfar,.wdeco,.wsea,.wfall,.wsplash{position:absolute;left:0;right:0;pointer-events:none}
-.wfar{top:0;bottom:0;background-repeat:no-repeat}
-.wdeco{bottom:calc(19% - 2px);height:34%;background:0 100%/auto 100% repeat-x}
-.wsea{bottom:19%;height:26%;background:radial-gradient(ellipse 14px 4px at 50% 50%,#fff9 98%,#0000) 0 14px/74px 34px,radial-gradient(ellipse 11px 3px at 50% 50%,#fff7 98%,#0000) 36px 30px/96px 42px,linear-gradient(#8fd3ee,#bfeaf2);border-top:3px solid #e9fbff}
+.wview{position:absolute;inset:0;pointer-events:none;background:0 100%/auto 100% repeat-x}
+/* 散步時飄下來的東西 */
+.wfall,.wsplash{position:absolute;left:0;right:0;pointer-events:none}
 .wname{position:absolute;right:12px;bottom:8px;z-index:3;pointer-events:none;background:#fffdf9e6;color:#5b4744;border-radius:14px;padding:2px 12px;font-size:14px;box-shadow:0 2px 0 #f0cfd6}
 .wfall{top:0;bottom:19%;animation:wdrift 9s linear infinite}
 .wfall.snow{background:radial-gradient(circle,#fff 3px,#0000 4px) 0 0/90px 100px,radial-gradient(circle,#ffffffcc 2px,#0000 3px) 40px 50px/70px 100px}
 .wfall.petal{background:radial-gradient(ellipse 6px 4px,#ffa9c6 96%,#0000) 10px 0/130px 150px,radial-gradient(ellipse 4px 6px,#ffc6da 96%,#0000) 70px 75px/110px 150px}
+.wfall.leaf{background:radial-gradient(ellipse 7px 5px,#f2914e 96%,#0000) 10px 0/140px 150px,radial-gradient(ellipse 5px 7px,#f7bd4f 96%,#0000) 70px 75px/120px 150px}
 .wfall.glow{background:radial-gradient(circle,#fff3a0 2px,#fff3a055 4px,#0000 8px) 20px 60px/170px 150px,radial-gradient(circle,#fff3a0 2px,#0000 6px) 100px 10px/130px 150px;animation:wblink 2.4s ease-in-out infinite}
 @keyframes wdrift{to{background-position:0 600px,40px 650px}}
 @keyframes wblink{50%{opacity:.35;transform:translateY(-8px)}}
@@ -349,6 +347,7 @@ textarea{width:100%;height:100%;resize:none;border:2px dashed var(--line);border
 @media (prefers-reduced-motion:reduce){.wfall,.wsplash{animation:none}.wsplash{display:none}}
 .wthing{position:absolute;z-index:2;width:66px;height:66px;border:0;background:none;padding:0;transform:translate(-50%,-50%);cursor:pointer}
 .wthing img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.wthing.pal{width:92px;height:92px}
 .wthing.here{animation:hop .7s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffc94d)}
 /* 翻牌對對碰 */
 .game.flip{background:linear-gradient(#ffeef3,#fff7ec)}
@@ -374,7 +373,7 @@ textarea{width:100%;height:100%;resize:none;border:2px dashed var(--line);border
 .game.run{background:linear-gradient(#cfeaff,#eef8ff 55%,#fff6fa)}
 .game.run .gpet{left:0;bottom:0;transition:none;height:58px}
 .rcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.whills.rh{bottom:15.5%;height:34%;background:radial-gradient(ellipse 110px 90px at 50% 100%,var(--h1,#d9efd2) 98%,#0000) 0 100%/190px 100% repeat-x,radial-gradient(ellipse 80px 130px at 50% 100%,var(--h2,#c5e6c4) 98%,#0000) 90px 100%/300px 100% repeat-x}
+.rbg{position:absolute;left:0;right:0;top:0;bottom:11%;pointer-events:none;background:0 0/auto 130% repeat-x}
 .rpads{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:8px}
 .rpads button{height:72px;border:0;border-radius:20px;background:#8fb8ee;color:#fff;font:inherit;font-size:34px;box-shadow:0 4px 0 #0000001f;touch-action:none;user-select:none;-webkit-user-select:none}
 .rpads button.jump{background:#f2879f;font-size:28px}
@@ -660,6 +659,10 @@ a.petcard{text-decoration:none}
 .sdeco.window{right:auto;left:calc(100% - 9.5cqw);top:5.5%;width:19cqw;height:23cqh;transform:translateX(-50%)}
 .sdeco.window img{width:100%;height:100%;object-fit:fill}
 .sdeco.back.lockers,.sdeco.back.piano{width:min(15cqw,17cqh)}
+.sdeco.ceil.raincloud,.sdeco.ceil.planes{left:50%;right:auto;top:-1%;width:min(15cqw,13cqh);transform:translateX(-50%)}
+.sdeco.wallA.lantern,.sdeco.wallA.cracker{width:min(7cqw,8.5cqh);left:5.5%;top:3%}
+.sdeco.back.slide,.sdeco.back.castle{width:min(16cqw,18cqh)}
+.sdeco.floorL.beanbag,.sdeco.floorL.sheep,.sdeco.floorR.kumquat,.sdeco.floorR.scope{width:min(13cqw,15cqh)}
 .sdeco.floorL.teddy{width:min(13cqw,15cqh)}
 .sdeco.floorR.xtree,.sdeco.floorR.sunflower{width:min(13cqw,16cqh)}
 .ssay{position:absolute;z-index:22;transform:translate(-50%,-100%);background:#fff;color:#5b4744;border-radius:14px;padding:3px 10px;font-size:14px;white-space:nowrap;box-shadow:0 2px 0 #f0cfd6;pointer-events:none;animation:spop .3s ease-out}
@@ -685,6 +688,7 @@ a.petcard{text-decoration:none}
 .shwthx{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:15px;color:#e2556b;opacity:0;transition:opacity .3s}
 .shwthx.on{opacity:1}
 .stray{min-height:112px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.school.night .hhint,.yard.night .hhint,.yard.night .yscore{color:#fdf3f7}
 .sprops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .sprops button{position:relative;border:0;background:var(--card);color:var(--ink);border-radius:16px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;font-size:13px;box-shadow:0 3px 0 var(--line)}
 .sprops button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
@@ -719,17 +723,11 @@ a.petcard{text-decoration:none}
 .sdi svg,.sdi img{width:100%;height:100%;object-fit:contain}
 /* ===== 操場 ===== */
 .yard{position:fixed;inset:0;z-index:16;display:flex;flex-direction:column;max-width:500px;margin:0 auto;background:var(--bg);color:var(--ink);user-select:none;-webkit-user-select:none}
-.yscene{touch-action:none;background:radial-gradient(ellipse 60% 18% at 22% 37%,#b6e39d 98%,#0000),radial-gradient(ellipse 55% 16% at 80% 37%,#a5da8c 98%,#0000),linear-gradient(#bfe6ff,#e6f6ff 36%,#9fd88a 36%,#8acb74)}
-.yard.night .yscene{background:radial-gradient(ellipse 60% 18% at 22% 37%,#7fae79 98%,#0000),radial-gradient(ellipse 55% 16% at 80% 37%,#76a571 98%,#0000),linear-gradient(#3d3a78,#7b6fb0 36%,#6fae6a 36%,#5f9c5c)}
-.ysun{position:absolute;right:8%;top:6%;width:13cqw;aspect-ratio:1;border-radius:50%;background:#ffe27a;box-shadow:0 0 0 2cqw #ffe27a55}
-.yard.night .ysun{background:#fff1b8;box-shadow:0 0 0 2cqw #fff1b833}
-.ycloud{position:absolute;height:7cqw;width:22cqw;border-radius:99px;background:#fff;opacity:.9;animation:wdrift 40s linear infinite}
-.ycloud::before{content:"";position:absolute;left:22%;top:-55%;width:45%;height:120%;border-radius:50%;background:#fff}
-.ycloud.c1{left:10%;top:9%}.ycloud.c2{left:55%;top:18%;transform:scale(.7);animation-duration:55s}
-.yard.night .ycloud{opacity:.25}
-.ytrack{position:absolute;left:6%;right:6%;bottom:12%;height:38%;border-radius:50%;border:min(6cqw,7cqh) solid #ef9f80;box-shadow:inset 0 0 0 2px #fff8,0 0 0 2px #fff8;background:radial-gradient(ellipse at 50% 50%,#a3dc8b,#93d27b)}
-.ytrack::after{content:"";position:absolute;inset:max(-3.2cqw,-3.7cqh);border-radius:50%;border:2px dashed #fff9}
-.yhoopmini{position:absolute;left:6%;top:25%;width:9cqw;z-index:1}
+.yscene{touch-action:none;background:linear-gradient(#a9dcff 40%,#cfe58f 40%)}
+/* 背景圖的跑道對準小朋友跑的圈圈 */
+.ybg{position:absolute;inset:0;background:url(img/bg_yard.webp) 50% calc(68cqh - 96cqw)/100cqw auto no-repeat}
+.yard.night .ybg::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a2878a6,#2f3a8059)}
+.yhoopmini{position:absolute;left:3%;top:24%;width:12cqw;z-index:1}
 .ykid{position:absolute;width:min(14cqw,16cqh);transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;transition:left .5s,bottom .5s}
 .yscene.court .ykid,.yscene.gym .ykid{transition:left .5s,bottom .5s}
 .yscene .ykid.go,.ykid.go{transition:none}
@@ -743,7 +741,7 @@ a.petcard{text-decoration:none}
 .ycourt{position:absolute;inset:0;display:none;z-index:5;background:linear-gradient(#f6e7d2 0 44%,#e9b981 44%,#dea56b);pointer-events:none}
 .ycourt::after{content:"";position:absolute;left:24%;right:24%;bottom:0;height:40%;border:3px solid #fff9;border-bottom:0;border-radius:50% 50% 0 0}
 .yscene.court .ycourt{display:block}
-.yscene.court .ytrack,.yscene.court .yhoopmini{display:none}
+.yscene.court .yhoopmini{display:none}
 .yhoop{position:absolute;left:50%;top:6%;width:min(46cqw,40cqh);transform:translateX(-50%);display:none;pointer-events:none}
 .yhoop svg{display:block;width:100%;height:auto}
 .yscene.court .yhoop{display:block}
@@ -751,11 +749,10 @@ a.petcard{text-decoration:none}
 #yHoopF.swish .ynet{animation:ynet .5s ease-out;transform-origin:50% 0}
 @keyframes ynet{30%{transform:scaleY(1.25)}}
 .yball{position:absolute;left:0;top:0;width:min(13cqw,12cqh);z-index:8;pointer-events:none;transition:opacity .35s}
-.yball svg{display:block;width:100%;height:auto}
+.yball img{display:block;width:100%;height:auto}
 .yball.in{z-index:7}
 .yball.gone{opacity:0}
 .yscene.court .ykid{z-index:10!important}
-.yscene.gym .ytrack{opacity:.55}
 .ycount{position:absolute;left:50%;top:7%;transform:translateX(-50%);font-size:min(16cqw,60px);color:#fff;text-shadow:0 3px 0 #e98a9f,0 0 12px #f2879f99;z-index:20;pointer-events:none}
 .ycount.pop{animation:spop .35s ease-out}
 .ybar{width:100%;height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
@@ -764,14 +761,13 @@ a.petcard{text-decoration:none}
 .sctl .hold{min-height:64px;padding:6px 26px;font-size:17px;touch-action:none}
 .yscore{font-size:15px;padding:0 8px}
 .ymenu{grid-template-columns:repeat(4,minmax(0,1fr))}
-.yscene.swing .ytrack,.yscene.swing .yhoopmini,.yscene.tree .ytrack,.yscene.tree .yhoopmini,.yscene.rope .yhoopmini{display:none}
-.yscene.rope .ytrack{opacity:.4}
+.yscene.swing .yhoopmini,.yscene.tree .yhoopmini,.yscene.rope .yhoopmini{display:none}
 .ykid.yaway{opacity:0;pointer-events:none}
 .ykid.yjump,.ykid.yhold{transition:none}
 .yswing,.yrope,.ytree{display:none;position:absolute;pointer-events:none}
 .yscene.swing .yswing,.yscene.rope .yrope,.yscene.tree .ytree{display:block}
 .yswing{left:50%;top:8%;height:74%;aspect-ratio:200/210;transform:translateX(-50%);z-index:20}
-.yswing>svg{position:absolute;inset:0;width:100%;height:100%}
+.yframe{position:absolute;left:-8%;top:0;width:116%;height:100%;object-fit:fill}
 .yarm{position:absolute;left:35%;top:4.5%;width:30%;height:70%;transform-origin:50% 0}
 .yarm>svg{position:absolute;inset:0;width:100%;height:100%}
 .yrider{position:absolute;left:50%;bottom:4%;width:110%;transform:translateX(-50%)}
@@ -950,10 +946,10 @@ a.petcard{text-decoration:none}
     <span class="fishbtn" aria-label="小魚乾">小魚乾<span><img class="coin" src="img/i_dried.webp" alt=""><b id="yFishN">0</b></span></span>
   </div>
   <div class="sscene yscene" id="yscene">
-    <div class="ysun"></div><div class="ycloud c1"></div><div class="ycloud c2"></div>
-    <div class="ytrack"></div><div class="yhoopmini"><svg viewBox="0 0 40 80" stroke="#7a5a50" stroke-width="2" stroke-linejoin="round"><rect x="17" y="20" width="5" height="58" fill="#c9cfd8"/><rect x="2" y="2" width="36" height="24" rx="3" fill="#fffaf0"/><rect x="13" y="10" width="14" height="10" fill="none" stroke="#f07b3f" stroke-width="2"/><path d="M10 27h20" stroke="#f07b3f" stroke-width="3"/></svg></div>
+    <div class="ybg"></div>
+    <img class="yhoopmini" src="img/y_hoop.webp" alt="">
     <div class="ycourt"></div><div class="yhoop" id="yHoopB"><svg viewBox="0 0 200 170" stroke="#7a5a50" stroke-width="3" stroke-linejoin="round"><rect x="20" y="4" width="160" height="100" rx="10" fill="#fffaf0"/><rect x="72" y="44" width="56" height="42" rx="3" fill="none" stroke="#f07b3f" stroke-width="5"/><path d="M66 108a34 8 0 0 1 68 0" fill="none" stroke="#e0602a" stroke-width="7"/></svg></div><div class="yhoop" id="yHoopF"><svg viewBox="0 0 200 170" stroke-linecap="round"><g class="ynet" fill="none" stroke="#fff" stroke-width="2.6"><path d="M67 110l10 40M80 114l6 38M93 116l3 37M107 116l-3 37M120 114l-6 38M133 110l-10 40M72 128h56M78 145h44"/></g><path d="M66 108a34 8 0 0 0 68 0" fill="none" stroke="#7a5a50" stroke-width="10"/><path d="M66 108a34 8 0 0 0 68 0" fill="none" stroke="#f07b3f" stroke-width="6"/></svg></div>
-    <div class="yswing"><svg viewBox="0 0 200 210" stroke="#7a5a50" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M38 12L10 208M38 12l22 196M162 12l-22 196M162 12l28 196" fill="none" stroke="#f2a7b5" stroke-width="9"/><rect x="26" y="4" width="148" height="14" rx="7" fill="#ffd36b"/></svg>
+    <div class="yswing"><img class="yframe" src="img/y_frame.webp" alt="">
       <div class="yarm" id="ySwingArm"><svg viewBox="0 0 60 147" preserveAspectRatio="none" stroke="#7a5a50" stroke-linejoin="round"><path d="M8 0v134M52 0v134" stroke-width="2.5" fill="none"/><rect x="2" y="130" width="56" height="10" rx="4" fill="#c49067" stroke-width="2.5"/></svg><div class="yrider" id="ySeatRider"></div></div>
       <div class="ypush" id="yPushTip">推！</div></div>
     <svg class="yrope" id="yRope" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 74 Q50 4 90 74" fill="none" stroke="#7a5a50" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M10 74 Q50 4 90 74" fill="none" stroke="#f2879f" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
@@ -999,7 +995,31 @@ const STK = [
   ['p21','打哈欠','哈～啊，跟你在一起好放鬆。','night'],
   ['p22','晚安','晚安，今天的你也好可愛。','night'],
   ['p23','摸摸頭','摸摸頭，你真的好棒。','hug:3'],
-  ['p24','熱水袋','你就像熱水袋一樣，好溫暖。','hug:7']
+  ['p24','熱水袋','你就像熱水袋一樣，好溫暖。','hug:7'],
+  ['p25','抱星星','摘一顆星星給你，照亮你的路。','breath:5'],
+  ['p26','泡溫泉','煩惱泡一泡，都變成泡泡飛走了。','worry:5'],
+  ['p27','黃雨鞋','跟你一起踩水窪，雨天最好玩。','any'],
+  ['p28','聽音樂','這首歌，想跟你一起聽。','any'],
+  ['p29','坐月亮','月亮上留了一個位子給你。','night'],
+  ['p30','大愛心','把最大的愛心，送給最好的你。','hug:12'],
+  ['p31','茶杯裡','小小的杯子裡，裝滿喜歡你。','any'],
+  ['p32','毛毯熱可可','來，毛毯分你一半。','any'],
+  ['p33','放風箏','今天的風，剛剛好適合你。','any'],
+  ['p34','螢火蟲','你就是夜裡最溫柔的那道光。','night'],
+  ['p35','紙船','慢慢划，不急，我陪你。','breath:8'],
+  ['p36','氣球飛飛','跟你在一起，開心得飛起來了！','any'],
+  ['p37','抱枕頭','今天辛苦了，躺下來就好。','night'],
+  ['p38','星星獎狀','頒給你：今天也好好過的你。','visit:14'],
+  ['p39','靠一起','靠著你，什麼都暖暖的。','hug:20'],
+  ['p40','拍拍頭','拍拍，你已經做得很好了。','worry:8'],
+  ['p41','抱簿子','簿子好多，老師的愛更多。','school:1'],
+  ['p42','黑板愛心','黑板上寫著：最喜歡老師了。','school:3'],
+  ['p43','抱抱老師','三隻一起抱，老師最溫暖。','school:5'],
+  ['p44','康乃馨','這朵花，謝謝你一直都在。','school:8'],
+  ['p45','學士帽','因為有你，我們都長大了。','school:12'],
+  ['p46','下午茶','老師也要休息，喝杯茶吧。','school:16'],
+  ['p47','皇冠徽章','你是我們班的第一名。','school:20'],
+  ['p48','星星罐','每顆星星，都是你給過的溫柔。','school:25']
 ];
 const TOTAL = STK.length;
 const NAME = Object.fromEntries(STK.map(s => [s[0], s]));
@@ -1007,7 +1027,7 @@ const src = id => 'img/' + id + '.webp';
 const HOWTXT = how => {
   const [k, n] = how.split(':');
   return k === 'visit' ? '來小窩第 ' + n + ' 天' : k === 'hug' ? '抱抱 ' + n + ' 次' : k === 'breath' ? '一起呼吸 ' + n + ' 次'
-    : k === 'worry' ? '丟煩惱 ' + n + ' 次' : k === 'night' ? '晚上才會出現' : '摸摸或小幸運';
+    : k === 'worry' ? '丟煩惱 ' + n + ' 次' : k === 'school' ? '在教室或操場得到 ' + n + ' 次小魚乾' : k === 'night' ? '晚上才會出現' : '摸摸或小幸運';
 };
 
 /* 只說正向的話：不要求、不保證、不比較 */
@@ -1470,6 +1490,23 @@ const ITEMS = {
   donut: {n: '甜甜圈', food: 16, joy: 24, say: '我要從洞洞看你'},
   ramen: {n: '拉麵', food: 35, joy: 22, say: '呼嚕嚕～好暖'},
   bday: {n: '生日蛋糕', food: 25, joy: 40, say: '好像在過生日！'},
+  douhua: {n: '豆花', food: 14, joy: 14, say: '滑溜溜的～'},
+  eggcake: {n: '雞蛋糕', food: 16, joy: 14, say: '是小熊耶！'},
+  tanghulu: {n: '糖葫蘆', food: 10, joy: 18, say: '甜甜脆脆的！'},
+  danbing: {n: '蛋餅', food: 24, joy: 10, say: '早餐吃飽飽！'},
+  yamball: {n: '地瓜球', food: 14, joy: 18, say: 'QQ 的，圓圓的'},
+  macaron: {n: '馬卡龍', food: 10, joy: 22, say: '三種顏色都想吃'},
+  daifuku: {n: '草莓大福', food: 14, joy: 20, say: '裡面有一顆草莓！'},
+  fruittea: {n: '水果茶', water: 28, joy: 16, say: '酸酸甜甜的～'},
+  mangoice: {n: '芒果冰', food: 12, joy: 26, say: '夏天的味道！'},
+  cheesecake: {n: '藍莓起司蛋糕', food: 16, joy: 24, say: '藍莓在上面跳舞'},
+  xlb: {n: '小籠包', food: 28, joy: 20, say: '小心燙，呼～呼～'},
+  bento: {n: '飯糰便當', food: 38, joy: 20, say: '還有小章魚！'},
+  mandarin: {n: '橘子', food: 10, water: 8, joy: 10, say: '大吉大利！'},
+  tangyuan: {n: '湯圓', food: 20, joy: 18, say: '團團圓圓～'},
+  ricecake: {n: '年糕', food: 22, joy: 16, say: '年年高升！'},
+  candybox: {n: '糖果盒', food: 8, joy: 26, say: '甜甜蜜蜜過新年'},
+  dumpling: {n: '餃子', food: 30, joy: 18, say: '像小元寶！'},
   flip: {n: '翻牌'}, run: {n: '跑跑關卡'}, math: {n: '數學課'}, fry: {n: '煎魚', img: 'fry'}, dance: {n: '跳舞機'}, walk: {n: '散步'}, bubble: {n: '吹泡泡'}, balloon: {n: '拍氣球'}, drum: {n: '打鼓'}, bear: {n: '小熊'},
   soap: {n: '肥皂', rub: true}, shower: {n: '沖水', rub: true}, towel: {n: '擦乾', rub: true}, duck: {n: '泡澡'},
   ball: {n: '丟接球'}, catch: {n: '接小魚', img: 'fish'}, hide: {n: '捉迷藏', img: 'quilt'}, rattle: {n: '搖鈴'}, sled: {n: '滑雪'},
@@ -1493,14 +1530,15 @@ const JOBS = {farmer: '小農夫', chef: '小廚師', baker: '小麵包師', flo
 const jobNow = () => P.born && P.stage === 'a' && JOBS[P.job] ? P.job : '';
 const jobArt = () => jobNow() && !(S.acc && (S.acc.head || S.acc.neck));
 /* 聖誕老人裝是整套換圖（含帽子），穿著時不再疊頭上、脖子的配件 */
-const suitOn = () => P.born && !!S.acc && S.acc.body === 'santasuit';
+const SUIT = {santasuit: 'xmas', cnysuit: 'cny', bdaysuit: 'bday', moonsuit: 'moon', hallosuit: 'hallo', rainsuit: 'rain'};   /* 整套衣服 → 圖檔開頭 */
+const suitOn = () => P.born && S.acc && SUIT[S.acc.body] || '';
 const LOOKS = {black: '黑黑', navy: '帥氣深藍', gold: '金金', sky: '天空藍', det: '小偵探', spiky: '星星瀏海', sakura: '櫻花粉', snow: '雪白',
   /* 灰色經典款，只差一個小裝飾 */
   flower: '小白花', sprout: '嫩芽', pinkbow: '粉蝴蝶結', clover: '幸運草', cherry: '櫻桃', heart: '愛心髮夾', scarf: '黃圍巾', pacifier: '奶嘴',
   bee: '小蜜蜂', cloud: '小白雲', strawhat: '草莓帽', shell: '貝殼', bluebow: '藍領結', orange: '小橘子', moon: '月亮', bib: '圍兜兜'};
 /* 花色只有寶寶和小企鵝階段有圖（站姿），吃飯睡覺也用同一張，才不會突然變色 */
 const lookArt = x => x.born && LOOKS[x.look] && (x.stage === 'b' || x.stage === 's') ? sprite('v_' + x.look + '_' + x.stage) : '';
-const pimg = n => suitOn() && (n === 'idle' || lookArt(P)) ? sprite('xmas_' + P.stage) : n === 'idle' && jobArt() ? sprite('job_' + P.job) : lookArt(P) || sprite(P.stage + '_' + n);
+const pimg = n => suitOn() && (n === 'idle' || lookArt(P)) ? sprite(suitOn() + '_' + P.stage) : n === 'idle' && jobArt() ? sprite('job_' + P.job) : lookArt(P) || sprite(P.stage + '_' + n);
 const icon = n => sprite('i_' + n);
 /* 長大後不會縮回去：以前就長大的企鵝保持原本的樣子 */
 const petStage = () => {
@@ -1598,9 +1636,33 @@ const ACC = [
   ['nametag', '老師名牌', 'neck', Infinity, .30, .20, .04, .08, 0],
   /* 聖誕節：body＝整套衣服、ride＝擺在房間裡陪牠 */
   ['santasuit', '聖誕老人裝', 'body', Infinity],
-  ['sleigh', '麋鹿雪橇', 'ride', Infinity]
+  ['sleigh', '麋鹿雪橇', 'ride', Infinity],
+  ['sheephat', '小羊帽', 'head', Infinity, 1.16, 0, .26, .60, 0],
+  ['berryhat', '草莓帽', 'head', Infinity, .80, 0, .26, .92, 0],
+  ['navy', '海軍帽', 'head', Infinity, .74, 0, .20, .85, 0],
+  ['magic', '魔法帽', 'head', Infinity, .90, 0, .20, .85, 0],
+  ['bigbow', '大蝴蝶結', 'head', Infinity, .60, 0, .10, .65, 0],
+  ['sunflowerband', '向日葵髮箍', 'head', Infinity, .88, 0, .22, .85, 0],
+  ['party', '生日尖帽', 'head', Infinity, .46, 0, .11, .92, 0],
+  ['sealhat', '小海豹帽', 'head', Infinity, .92, 0, .22, .80, 0],
+  ['gingham', '格紋領巾', 'neck', Infinity, .70, .05, .015, .12, 0],
+  ['sailor', '水手領巾', 'neck', Infinity, .74, 0, .015, .12, 0],
+  ['shellneck', '貝殼項鍊', 'neck', Infinity, .78, 0, .0, .10, 0],
+  /* 節日整套衣服 */
+  ['cnysuit', '過年小羊裝', 'body', Infinity], ['bdaysuit', '生日裝', 'body', Infinity], ['moonsuit', '中秋兔兔裝', 'body', Infinity],
+  ['hallosuit', '南瓜魔法裝', 'body', Infinity], ['rainsuit', '小雨衣', 'body', Infinity],
+  /* 擺在房間裡，一次擺一樣 */
+  ['lion', '舞獅', 'ride', Infinity], ['sheepdoll', '小羊玩偶', 'ride', Infinity],
+  ['sofa', '小沙發', 'ride', Infinity], ['cloudlamp', '雲朵燈', 'ride', Infinity], ['shelf', '小書架', 'ride', Infinity], ['fishpillow', '小魚抱枕', 'ride', Infinity],
+  ['igloo', '冰屋帳篷', 'ride', Infinity], ['horse', '搖搖馬', 'ride', Infinity], ['fishbowl', '圓魚缸', 'ride', Infinity], ['plant', '大葉盆栽', 'ride', Infinity], ['radio', '收音機', 'ride', Infinity]
 ];
-const SLOT = {head: '頭上', neck: '脖子', body: '全身', ride: '房間'}, XMAS = ['santa', 'santasuit', 'sleigh'], TEACH = ['glasses', 'pencil', 'apple', 'nametag'];
+/* 圖檔名字不是 w_ 開頭的 */
+const ACCPIC = {cnysuit: 'cny_b', bdaysuit: 'bday_b', moonsuit: 'moon_b', hallosuit: 'hallo_b', rainsuit: 'rain_b', sheepdoll: 'd_sheep', sofa: 'r_sofa', cloudlamp: 'r_cloudlamp', shelf: 'r_shelf', fishpillow: 'r_fishpillow', igloo: 'r_igloo', horse: 'r_horse', fishbowl: 'r_fishbowl', plant: 'r_plant', radio: 'r_radio'};
+const accPic = id => sprite(ACCPIC[id] || 'w_' + id);
+/* 房間小家具：點一下說的話 */
+const RIDESAY = {sleigh: ['叮叮噹～', '聖誕快樂！', '禮物好多喔！'], lion: ['咚咚鏘！', '新年快樂！', '獅子來拜年了～'], sheepdoll: ['咩～', '小羊軟綿綿', '羊年快樂！'], sofa: ['坐起來好軟～', '分你一半位子'], cloudlamp: ['雲朵亮亮的', '暖暖的光～'], shelf: ['今天要看哪一本？', '唸故事給我聽～'], fishpillow: ['這條不能吃喔', '抱著好舒服'], igloo: ['我的秘密基地！', '進來坐～'], horse: ['搖呀搖～', '駕！'], fishbowl: ['小魚在跟我玩', '咕嚕咕嚕～'], plant: ['又長高了一點', '葉子好大片！'], radio: ['♪ 啦啦啦～', '今天天氣很好～']};
+const SLOT = {head: '頭上', neck: '脖子', body: '全身', ride: '房間'}, XMAS = ['santa', 'santasuit', 'sleigh'], TEACH = ['glasses', 'pencil', 'apple', 'nametag'],
+  CNY = ['sheephat', 'cnysuit', 'lion', 'sheepdoll'], PARTY = ['party', 'bdaysuit', 'moonsuit', 'hallosuit', 'rainsuit'], ROOMY = ['sofa', 'cloudlamp', 'shelf', 'fishpillow', 'igloo', 'horse', 'fishbowl', 'plant', 'radio'];
 /* 每個姿勢的頭頂：[中心x, 頭頂y, 頭寬, 歪頭角度]（佔圖片的比例）。泡澡、滑雪時頭上有東西，不戴 */
 const HEAD = {
   b_idle: [.445, .13, .81], b_sleep: [.465, .045, .63, -10], b_sick: [.48, .04, .68], b_drink: [.535, .065, .80], b_eat: [.46, .095, .80], b_play: [.59, .08, .72, 5], b_shot: [.355, .04, .65, -6], b_happy: [.49, .16, .64],
@@ -1618,13 +1680,18 @@ const ME = [
   ['walk', '我起來走了 200 步', 1, 2, '走了 200 步，好棒！'],
   ['stretch', '我伸展了一下', 1, 2, '伸展完的你好棒！']
 ];
-const TREATS = [['taiyaki', 4], ['pancake', 5], ['pudding', 5], ['parfait', 6], ['icecream', 6], ['donut', 7], ['sushi', 8], ['ramen', 9], ['bday', 12]];
+const TREATS = [['taiyaki', 4], ['pancake', 5], ['pudding', 5], ['parfait', 6], ['icecream', 6], ['donut', 7], ['sushi', 8], ['ramen', 9], ['bday', 12],
+  ['douhua', 4], ['eggcake', 4], ['tanghulu', 4], ['danbing', 5], ['yamball', 5], ['macaron', 6], ['daifuku', 6], ['fruittea', 6], ['mangoice', 7], ['cheesecake', 7], ['xlb', 8], ['bento', 9],
+  ['mandarin', 3], ['tangyuan', 5], ['ricecake', 5], ['candybox', 6], ['dumpling', 6]];
+const CNYFOOD = ['mandarin', 'tangyuan', 'ricecake', 'candybox', 'dumpling'];   /* 放在商店的過年區 */
 /* 玩具：買一次就一直在遊戲室 */
 const TOYS = [['balloon', 12], ['bubble', 15], ['drum', 20], ['bear', 25]];
-const PRICE = {flower: 10, orange: 10, bowtie: 15, star: 15, beanie: 20, scarf: 20, strawhat: 25, wreath: 25, chef: 30, frog: 35, crown: 40, bell: 12, pearls: 18, earmuffs: 20, santa: 15, stripes: 25, catears: 28, bunny: 32, gradcap: 45, santasuit: 20, sleigh: 25, pencil: 10, apple: 12, nametag: 15, glasses: 18};
+const PRICE = {flower: 10, orange: 10, bowtie: 15, star: 15, beanie: 20, scarf: 20, strawhat: 25, wreath: 25, chef: 30, frog: 35, crown: 40, bell: 12, pearls: 18, earmuffs: 20, santa: 15, stripes: 25, catears: 28, bunny: 32, gradcap: 45, santasuit: 20, sleigh: 25, pencil: 10, apple: 12, nametag: 15, glasses: 18,
+  sheephat: 15, cnysuit: 20, lion: 25, sheepdoll: 12, party: 10, bdaysuit: 20, moonsuit: 20, hallosuit: 20, rainsuit: 18, berryhat: 25, navy: 25, magic: 30, bigbow: 18, sunflowerband: 22, sealhat: 32, gingham: 15, sailor: 18, shellneck: 20,
+  sofa: 25, cloudlamp: 18, shelf: 20, fishpillow: 12, igloo: 28, horse: 25, fishbowl: 20, plant: 15, radio: 18};
 /* 永久擁有：多花一點，換到就不會收走。配件是換一次的 3 倍；點心之後隨時免費餵，所以是 8 倍（雙胞胎不加倍） */
 const KEEP = {acc: 3, xmas: 2, treat: 8};
-const keepTimes = id => XMAS.includes(id) ? KEEP.xmas : KEEP.acc;   /* 聖誕節的永久款便宜一點 */
+const keepTimes = id => XMAS.concat(CNY, PARTY, ROOMY).includes(id) ? KEEP.xmas : KEEP.acc;   /* 節日和房間小家具的永久款便宜一點 */
 let shopKeep = false;
 const myTreats = () => TREATS.map(t => t[0]).filter(id => F.own[id]);
 /* 舊版是照顧滿天數就解鎖：之前已經拿到的，繼續留著 */
@@ -1675,9 +1742,9 @@ function dressUp(img) {
   const pose = lookArt(P) && src.match(/\/[bs]_([a-z]+)\.webp$/);
   if (pose) { img.src = pimg(pose[1]); return; }
   /* 戴上或拿下配件、剛揭曉職業時，把站著的圖換成對的那一張 */
-  if (P.born && (/\/(job|xmas|v)_/.test(src) || src.endsWith('/' + P.stage + '_idle.webp')) && src !== pimg('idle')) { img.src = pimg('idle'); return; }
+  if (P.born && (/\/(job|xmas|cny|bday|moon|hallo|rain|v)_/.test(src) || src.endsWith('/' + P.stage + '_idle.webp')) && src !== pimg('idle')) { img.src = pimg('idle'); return; }
   box.classList.toggle('job', src.includes('/job_'));
-  box.classList.toggle('xmas', src.includes('/xmas_'));
+  box.classList.toggle('xmas', /\/(xmas|cny|bday|moon|hallo|rain)_[bsa]\./.test(src));
   const v = src.match(/\/v_[a-z]+_([bs])\.webp/), m = v ? [0, v[1] + '_idle'] : src.match(/\/([bsa]_[a-z]+)\.webp/);
   const ar = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 1;
   box.style.setProperty('--ar', ar);
@@ -1698,7 +1765,7 @@ function dressUp(img) {
 function wardSheet() {
   open(`<h2>衣櫥</h2><p class="sub">點一下戴上，再點一下拿下來。</p>
     <div class="wardview"><i class="pbody"><img class="face" id="wardImg" src="${pimg('idle')}" alt=""></i></div>
-    <div class="wardgrid">${ACC.filter(hasAcc).map(a => `<button data-acc="${a[0]}" aria-pressed="${A[a[2]] === a[0]}" ><img src="${sprite('w_' + a[0])}" alt="">${a[1]}<small>${SLOT[a[2]]}${!F.own[a[0]] && rented(a[0]) ? '・今天' : ''}</small></button>`).join('')}</div>
+    <div class="wardgrid">${ACC.filter(hasAcc).map(a => `<button data-acc="${a[0]}" aria-pressed="${A[a[2]] === a[0]}" ><img src="${accPic(a[0])}" alt="">${a[1]}<small>${SLOT[a[2]]}${!F.own[a[0]] && rented(a[0]) ? '・今天' : ''}</small></button>`).join('')}</div>
     <div class="row"><button class="btn ghost" data-toshop>去小商店看看</button></div>`);
   body.querySelector('[data-toshop]').onclick = () => { fishDay(); fishTab = 'shop'; fishRender(); };
   const view = $('wardImg');
@@ -1727,15 +1794,19 @@ function fishHtml(note) {
     <div class="melist">${ME.map(([k, text, v, max]) => { const c = F.done[k] || 0; return `<button data-me="${k}" ${c >= max ? 'disabled' : ''}><span>${text}<small>${c >= max ? '今天記滿了 ✓' : '今天 ' + c + ' / ' + max}</small></span><em>+${v} ${coin}</em></button>`; }).join('')}</div>`;
   if (fishTab === 'shop') {
     const twin = P.twin ? 2 : 1;
-    const treats = TREATS.map(([id, cost]) => `<button data-treat="${id}"><img src="${icon(id)}" alt="">${ITEMS[id].n}<small>${F.own[id] ? '免費餵 ✓' : (shopKeep ? cost * KEEP.treat : cost * twin) + ' ' + coin}</small></button>`).join('');
+    const treatOf = list => list.map(([id, cost]) => `<button data-treat="${id}"><img src="${icon(id)}" alt="">${ITEMS[id].n}<small>${F.own[id] ? '免費餵 ✓' : (shopKeep ? cost * KEEP.treat : cost * twin) + ' ' + coin}</small></button>`).join('');
     const toys = TOYS.map(([id, cost]) => `<button data-toy="${id}" ${hasToy(id) ? 'disabled class="got"' : ''}><img src="${icon(id)}" alt="">${ITEMS[id].n}<small>${hasToy(id) ? '在遊戲室裡 ✓' : cost + ' ' + coin}</small></button>`).join('');
-    const wearOf = list => list.sort((a, b) => PRICE[a[0]] - PRICE[b[0]]).map(a => { const own = F.own[a[0]], today_ = !shopKeep && rented(a[0]); return `<button data-buy="${a[0]}" ${own || today_ ? 'disabled class="got"' : ''}><img src="${sprite('w_' + a[0])}" alt="">${a[1]}<small>${own ? '永久擁有 ✓' : today_ ? '今天可以戴 ✓' : PRICE[a[0]] * (shopKeep ? keepTimes(a[0]) : 1) + ' ' + coin}</small></button>`; }).join('');
-    const wear = wearOf(ACC.filter(a => PRICE[a[0]] && !XMAS.includes(a[0]) && !TEACH.includes(a[0]))), xmas = wearOf(ACC.filter(a => XMAS.includes(a[0]))), teach = wearOf(ACC.filter(a => TEACH.includes(a[0])));
+    const wearOf = list => list.sort((a, b) => PRICE[a[0]] - PRICE[b[0]]).map(a => { const own = F.own[a[0]], today_ = !shopKeep && rented(a[0]); return `<button data-buy="${a[0]}" ${own || today_ ? 'disabled class="got"' : ''}><img src="${accPic(a[0])}" alt="">${a[1]}<small>${own ? '永久擁有 ✓' : today_ ? '今天可以戴 ✓' : PRICE[a[0]] * (shopKeep ? keepTimes(a[0]) : 1) + ' ' + coin}</small></button>`; }).join('');
+    const some = set => wearOf(ACC.filter(a => set.includes(a[0]))), special = [].concat(XMAS, TEACH, CNY, PARTY, ROOMY);
+    const wear = wearOf(ACC.filter(a => PRICE[a[0]] && !special.includes(a[0])));
     return head + `<div class="buymode" role="group" aria-label="換法"><button data-keep="0" aria-pressed="${!shopKeep}">換一次</button><button data-keep="1" aria-pressed="${shopKeep}">永久擁有</button></div>
     <p class="sub">${shopKeep ? '換一次就一直是你的：點心隨時在廚房免費餵，配件一直在衣櫥。' : '換一次用一次：點心吃一次、玩具玩一場、配件戴到今天結束。<br>廚房的食物和水一直都是免費的。'}</p>
-    <h3>聖誕節</h3><div class="wardgrid shop">${xmas}</div>
-    <h3>老師系列</h3><div class="wardgrid shop">${teach}</div>
-    <h3>特別點心${P.twin && !shopKeep ? '（雙胞胎要兩份）' : ''}</h3><div class="wardgrid shop">${treats}</div>
+    <h3>過年</h3><div class="wardgrid shop">${some(CNY)}${treatOf(TREATS.filter(t => CNYFOOD.includes(t[0])))}</div>
+    <h3>聖誕節</h3><div class="wardgrid shop">${some(XMAS)}</div>
+    <h3>節日裝扮</h3><div class="wardgrid shop">${some(PARTY)}</div>
+    <h3>老師系列</h3><div class="wardgrid shop">${some(TEACH)}</div>
+    <h3>房間小家具</h3><p class="sub">擺在牠旁邊，一次擺一樣，點一下會有反應。</p><div class="wardgrid shop">${some(ROOMY)}</div>
+    <h3>特別點心${P.twin && !shopKeep ? '（雙胞胎要兩份）' : ''}</h3><div class="wardgrid shop">${treatOf(TREATS.filter(t => !CNYFOOD.includes(t[0])))}</div>
     ${shopKeep ? '' : `<h3>玩具</h3><div class="wardgrid shop">${toys}</div>`}
     <h3>商店配件</h3><div class="wardgrid shop">${wear}</div>`;
   }
@@ -1744,7 +1815,8 @@ function fishHtml(note) {
     <h3>成長 ${now + 1} / ${RANK.length}</h3><div class="book">${RANK.map((k, i) => card(sprite(k === 'egg' ? 'egg_egg' : k + '_idle'), STAGE_NAME[k], i <= now, k === 'b' ? '孵 ' + EGG_MIN + ' 分鐘' : '照顧 ' + STAGE_DAY[k] + ' 天')).join('')}</div>
     <h3>花色 ${(S.looks || []).length} / ${Object.keys(LOOKS).length}</h3><p class="sub">每顆蛋孵出來的花色不一樣，寶寶和小企鵝時看得到。</p><div class="book jobs">${Object.entries(LOOKS).map(([id, n]) => { const got = (S.looks || []).includes(id); return `<div class="${got ? '' : 'lock'}"><img src="${sprite('v_' + id + '_b')}" alt="" loading="lazy">${got ? n : '？？？'}</div>`; }).join('')}</div>
     <h3>職業 ${(S.jobs || []).length} / ${Object.keys(JOBS).length}</h3><p class="sub">每顆蛋都藏著一種職業，長成「大一點」時揭曉。</p><div class="book jobs">${Object.entries(JOBS).map(([id, n]) => { const got = (S.jobs || []).includes(id); return `<div class="${got ? '' : 'lock'}"><img src="${sprite('job_' + id)}" alt="" loading="lazy">${got ? n : '？？？'}</div>`; }).join('')}</div>
-    <h3>配件 ${have} / ${ACC.length}</h3><div class="book">${ACC.map(a => card(sprite('w_' + a[0]), a[1], metAcc(a), PRICE[a[0]] ? '小商店' : '照顧 ' + a[3] + ' 天')).join('')}</div>
+    <h3>動物朋友 ${(S.pals || []).length} / ${Object.keys(PALS).length}</h3><p class="sub">散步的時候會遇到。</p><div class="book">${Object.entries(PALS).map(([id, n]) => card(sprite('f_' + id), n, (S.pals || []).includes(id), '散步')).join('')}</div>
+    <h3>配件 ${have} / ${ACC.length}</h3><div class="book">${ACC.map(a => card(accPic(a[0]), a[1], metAcc(a), PRICE[a[0]] ? '小商店' : '照顧 ' + a[3] + ' 天')).join('')}</div>
     <h3>玩具 ${TOYS.filter(t => hasToy(t[0]) || F.seen[t[0]]).length} / ${TOYS.length}</h3><div class="book">${TOYS.map(([id]) => card(icon(id), ITEMS[id].n, hasToy(id) || F.seen[id], '小商店')).join('')}</div>
     <h3>特別點心 ${ate} / ${TREATS.length}</h3><div class="book">${TREATS.map(([id]) => card(icon(id), ITEMS[id].n, F.ate[id], '小商店')).join('')}</div>
     <div class="row"><button class="btn ghost" data-album>成長相簿</button></div>`;
@@ -1767,7 +1839,7 @@ function fishRender(note) {
     if (F.own[id] || (!shopKeep && rented(id))) return;
     if (F.n < cost) return fishRender('再存 ' + (cost - F.n) + ' 條就能帶回家');
     F.n -= cost; if (shopKeep) F.own[id] = true; else F.rent[id] = today(); F.seen[id] = true; putOn(a[2], id); save(); sfx.gift(); drawFish();
-    close(() => { dressUp(petImg); dressUp($('pcImg')); if (!home.hidden && !G) drawScene(); talk(a[2] === 'ride' ? '麋鹿來陪我了！聖誕快樂～' : '謝謝你！我' + (a[2] === 'body' ? '穿上' : '戴上') + a[1] + '了'); petHearts(12); });
+    close(() => { dressUp(petImg); dressUp($('pcImg')); if (!home.hidden && !G) drawScene(); talk(a[2] === 'ride' ? (id === 'sleigh' ? '麋鹿來陪我了！聖誕快樂～' : a[1] + '搬進來了！好喜歡～') : '謝謝你！我' + (a[2] === 'body' ? '穿上' : '戴上') + a[1] + '了'); petHearts(12); });
   });
   body.querySelectorAll('[data-toy]').forEach(b => b.onclick = () => {
     const id = b.dataset.toy, cost = TOYS.find(t => t[0] === id)[1];
@@ -1877,11 +1949,16 @@ function drawScene() {
   hscene.style.backgroundImage = 'url(' + sprite('room_' + (P.born ? ROOMS[room][1] : 'play')) + ')';
   home.classList.toggle('dark', P.sleeping);
   hfx.querySelectorAll('.poop,.sleepbear,.sleigh').forEach(e => e.remove());
-  if (P.born && A.ride === 'sleigh') {   /* 麋鹿雪橇停在牠後面，點一下叮叮噹 */
-    const d = document.createElement('button');
-    d.className = 'sleigh'; d.setAttribute('aria-label', '麋鹿雪橇');
-    d.innerHTML = `<img src="${sprite('w_sleigh')}" alt="">`;
-    d.onclick = () => { if (busy) return; if (S.sfx) [1319, 1319, 1319].forEach((f, i) => tone(f, i * .18, .16, 'triangle', .12, 1)); if (!P.sleeping) { talk(pick(['叮叮噹～', '聖誕快樂！', '禮物好多喔！'])); petHearts(6); } };
+  if (P.born && A.ride) {   /* 麋鹿雪橇、沙發…擺在牠旁邊，點一下有反應 */
+    const id = A.ride, d = document.createElement('button');
+    d.className = 'sleigh ' + id; d.setAttribute('aria-label', ACC.find(a => a[0] === id)[1]);
+    d.innerHTML = `<img src="${accPic(id)}" alt="">`;
+    d.onclick = () => {
+      if (busy) return;
+      if (S.sfx) (id === 'sleigh' ? [1319, 1319, 1319] : [784, 988]).forEach((f, i) => tone(f, i * .18, .16, 'triangle', .12, 1));
+      d.classList.remove('boing'); void d.offsetWidth; d.classList.add('boing');
+      if (!P.sleeping) { talk(pick(RIDESAY[id])); petHearts(6); }
+    };
     hfx.appendChild(d);
   }
   if (P.sleeping && hasToy('bear')) {   /* 有小熊的話，睡覺時陪在旁邊 */
@@ -2081,50 +2158,34 @@ function gHearts(g, x, y, n) { hearts(x, y, n, hfx); }
 function gGoal(g) { payGame(g); sfx.gift(); gHearts(g, g.el.clientWidth / 2, g.el.clientHeight * .45, 16); }
 
 /* ===== 散步路線：每次出門走不一樣的一條 ===== */
-const svgUrl = body => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='420' height='120' viewBox='0 0 420 120'><g stroke='#8a6a5f' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'>${body}</g></svg>`)}")`;
-const art = {
-  dot: (x, y, r, c) => `<circle cx='${x}' cy='${y}' r='${r}' fill='${c}'/>`,
-  tree: (x, c) => `<path d='M${x - 5} 120V84h10v36z' fill='#d2a679'/><circle cx='${x - 17}' cy='70' r='18' fill='${c}'/><circle cx='${x + 17}' cy='70' r='18' fill='${c}'/><circle cx='${x}' cy='52' r='24' fill='${c}'/>`,
-  bush: (x, c) => `<path d='M${x - 30} 120c-6-18 10-28 18-22 2-18 24-18 27-2 12-6 24 8 16 24z' fill='${c}'/>`,
-  flower: (x, h, c) => `<path d='M${x} 120v-${h}' stroke='#6fae72' stroke-width='3' fill='none'/>` + [[0, -9], [9, -3], [5, 8], [-5, 8], [-9, -3]].map(([dx, dy]) => art.dot(x + dx, 120 - h + dy, 7, c)).join('') + art.dot(x, 120 - h, 6, '#ffe07a'),
-  butterfly: (x, y, c) => `<ellipse cx='${x - 7}' cy='${y - 3}' rx='8' ry='6' fill='${c}'/><ellipse cx='${x + 7}' cy='${y - 3}' rx='8' ry='6' fill='${c}'/><path d='M${x} ${y - 9}v15' fill='none'/>`,
-  palm: x => `<path d='M${x - 5} 120q-2-38 12-66l8 4q-12 28-9 62z' fill='#d2a679'/>` + [[-34, 8], [-28, -16], [30, -16], [36, 8], [2, -26]].map(([dx, dy]) => `<path d='M${x + 12} 54q${dx / 2} ${dy - 14} ${dx} ${dy}q${-dx / 2} -4 ${-dx} ${-dy}z' fill='#8fcf93'/>`).join('') + art.dot(x + 9, 61, 6, '#b98a62') + art.dot(x + 19, 60, 6, '#b98a62'),
-  umbrella: x => `<path d='M${x} 120V70' fill='none' stroke-width='4'/><path d='M${x - 36} 76q36-44 72 0z' fill='#ff9fb0'/><path d='M${x - 12} 76q12-44 24 0z' fill='#fff'/>`,
-  shell: (x, c) => `<path d='M${x} 119q-18-2-14-13 6-10 14-10t14 10q4 11-14 13z' fill='${c}'/><path d='M${x} 118v-20M${x - 2} 118l-9-16M${x + 2} 118l9-16' fill='none' stroke-width='1.4'/>`,
-  star: (x, y, r, c) => `<path d='M${Array.from({length: 10}, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; return (x + Math.cos(a) * q).toFixed(1) + ' ' + (y + Math.sin(a) * q).toFixed(1); }).join('L')}z' fill='${c}'/>`,
-  pine: (x, h, c) => `<path d='M${x - 5} 120v-14h10v14z' fill='#c99a72'/><path d='M${x} ${120 - h}l22 ${h * .36}h-10l18 ${h * .33}h-60l18 ${-h * .33}h-10z' fill='${c}'/><path d='M${x} ${120 - h}l12 ${h * .2}q-12 -5-24 0z' fill='#fff'/>`,
-  snowman: x => art.dot(x, 100, 20, '#fff') + art.dot(x, 70, 14, '#fff') + `<path d='M${x - 14} 80q14 9 28 0v8q-14 9-28 0z' fill='#f2879f'/><path d='M${x} 72l12 3-12 3z' fill='#f5a34a'/>` + art.dot(x - 5, 66, 1.8, '#5b4744') + art.dot(x + 5, 66, 1.8, '#5b4744'),
-  house: (x, roof) => `<path d='M${x - 28} 120V80h56v40z' fill='#f7e6cf'/><path d='M${x - 36} 82l36-30 36 30z' fill='${roof}'/><path d='M${x - 17} 90h14v14h-14z' fill='#ffd96a'/><path d='M${x + 6} 120V94h14v26z' fill='#c99a72'/>`,
-  lamp: x => `<path d='M${x} 120V56' fill='none' stroke-width='5'/><circle cx='${x}' cy='48' r='20' fill='#fff3a044' stroke='none'/><circle cx='${x}' cy='50' r='9' fill='#ffe58a'/>`
-};
-const sun = 'radial-gradient(circle 26px at 82% 27%,#ffe49a 96%,#ffe49a55 110%,#0000 150%)';
-const cloud = (x, y) => [[0, 0, 17], [20, -8, 22], [44, 1, 15]].map(([dx, dy, r]) => `radial-gradient(circle ${r}px at calc(${x}% + ${dx}px) ${y + dy / 5}%,#ffffffdd 96%,#0000)`).join(',');
+/* 動物朋友：散步時會遇到，遇過的記在小圖鑑 */
+const PALS = {seal: '小海豹', bear: '小白熊', rabbit: '小兔子', fox: '小狐狸', owl: '貓頭鷹', otter: '小海獺', deer: '小鹿', hedgehog: '小刺蝟', squirrel: '小松鼠', turtle: '小烏龜', duck: '小鴨子', cat: '三花貓'};
+const PALSAY = {seal: '小海豹在曬肚肚，跟你揮揮手！', bear: '小白熊坐著等你，給牠一個抱抱～', rabbit: '小兔子蹦蹦跳跳來打招呼！', fox: '小狐狸說：你走路的樣子好可愛！', owl: '貓頭鷹說：咕～今天辛苦了。', otter: '小海獺送你看牠最寶貝的貝殼！', deer: '小鹿躺在這裡，陪你休息一下。', hedgehog: '小刺蝟說：慢慢來，沒關係。', squirrel: '小松鼠抱著橡實，笑瞇瞇的！', turtle: '小烏龜說：慢慢走，風景最好看。', duck: '小鴨子搖搖擺擺跟上來了！', cat: '三花貓喵了一聲，蹭蹭你！'};
 const ROUTES = [
-  {id: 'park', name: '草地公園', hello: '今天去公園走走！', sky: '#cfeaff,#eef8ff 55%,#fff6fa', h1: '#d9efd2', h2: '#c5e6c4', p1: '#f3d9b8', p2: '#f8e6cc', edge: '#bfe0b0',
-    far: [sun, cloud(12, 27), cloud(52, 37)],
-    deco: art.tree(50, '#a9dba0') + art.bush(125, '#bfe6b0') + art.flower(172, 26, '#ffb3c6') + art.tree(265, '#c3e79c') + art.flower(330, 20, '#fff') + art.bush(385, '#a9dba0'),
-    finds: [['i_ball', '撿到一顆皮球！'], ['i_balloon', '撿到一顆氣球！'], ['p03', '朋友送你幸運草！'], ['p10', '朋友在草地上休息，打個招呼！']],
+  {id: 'park', name: '草地公園', hello: '今天去公園走走！', sky: '#a9dcff', pals: ['rabbit', 'duck', 'cat', 'squirrel'],
+    finds: [['i_ball', '撿到一顆皮球！'], ['i_balloon', '撿到一顆氣球！'], ['i_kite', '撿到一支風箏！'], ['p03', '朋友送你幸運草！'], ['p10', '朋友在草地上休息，打個招呼！']],
     wet: ['下雨了！踩水窪好好玩，可是濕答答', 'wrain'], fall: '哎呀！跌了一下，拍拍沒事'},
-  {id: 'beach', name: '海邊沙灘', hello: '是大海耶！', sky: '#aee4ff,#e4f7ff 55%,#fff8e6', sea: true, h1: '#0000', h2: '#0000', p1: '#f7e2b0', p2: '#fbeccb', edge: '#fff6df',
-    far: [sun, cloud(18, 29)],
-    deco: art.palm(52) + art.shell(132, '#ffc6d3') + art.umbrella(235) + art.star(300, 108, 12, '#ffb86b') + art.shell(342, '#fff1c9') + art.palm(385),
-    finds: [['i_ball', '撿到一顆海灘球！'], ['i_duck', '撿到一隻小鴨鴨！'], ['p12', '朋友在泡水，打個招呼！'], ['p16', '朋友在曬太陽，好舒服～']],
+  {id: 'beach', name: '海邊沙灘', hello: '是大海耶！', sky: '#8fd6ff', pals: ['seal', 'otter', 'turtle'],
+    finds: [['i_ball', '撿到一顆海灘球！'], ['i_conch', '海螺裡有海的聲音～'], ['i_starfish', '找到一隻小海星！'], ['i_pearl', '貝殼裡有一顆珍珠！'], ['i_sand', '撿到一組沙桶和鏟子！'], ['p12', '朋友在泡水，打個招呼！']],
     wet: ['浪花潑過來了！涼涼的，濕答答', 'wsplash'], fall: '沙子軟軟的，跌坐下來～拍拍沒事'},
-  {id: 'flower', name: '花田小路', hello: '好多花喔！', sky: '#ffdbea,#fff0f6 55%,#fffaf0', h1: '#f8d3e2', h2: '#e9c9ee', p1: '#f1dcc0', p2: '#f8e9d4', edge: '#b9e3a8', fx: 'petal',
-    far: [cloud(14, 30), cloud(66, 25)],
-    deco: art.flower(24, 40, '#ff9ec0') + art.flower(62, 24, '#fff') + art.flower(100, 52, '#c9b3f5') + art.butterfly(140, 40, '#ffd36b') + art.flower(165, 30, '#ffb37a') + art.bush(215, '#bfe6b0') + art.flower(262, 46, '#ff9ec0') + art.flower(300, 26, '#c9b3f5') + art.butterfly(330, 28, '#a9d4ff') + art.flower(352, 40, '#fff') + art.flower(396, 32, '#ffb37a'),
-    finds: [['p14', '朋友送你一束花！'], ['p06', '朋友在花叢裡許願，打個招呼！'], ['i_bubble', '撿到一支泡泡棒！'], ['p03', '朋友送你幸運草！']],
+  {id: 'flower', name: '花田小路', hello: '好多花喔！', sky: '#ffd3ea', fx: 'petal', pals: ['rabbit', 'hedgehog', 'cat'],
+    finds: [['p14', '朋友送你一束花！'], ['p06', '朋友在花叢裡許願，打個招呼！'], ['i_bubble', '撿到一支泡泡棒！'], ['i_pinwheel', '撿到一支小風車！'], ['i_seeds', '撿到一包花種子！']],
     wet: ['下起花瓣雨和小雨！濕答答', 'wrain'], fall: '被小花絆了一下，拍拍沒事'},
-  {id: 'snow', name: '雪地森林', hello: '下雪了，好漂亮！', sky: '#bcd4f5,#dbe8fb 55%,#f4f8ff', h1: '#e8eefb', h2: '#d3dff5', p1: '#e3edfb', p2: '#f2f7ff', edge: '#fff', fx: 'snow',
-    far: [cloud(20, 27), cloud(70, 34)],
-    deco: art.pine(40, 100, '#9fd0b6') + art.pine(90, 68, '#b4dcc6') + art.snowman(175) + art.pine(275, 88, '#9fd0b6') + art.pine(372, 108, '#b4dcc6'),
-    finds: [['p20', '朋友在看雪花，打個招呼！'], ['p24', '朋友借你熱水袋暖暖手！'], ['i_sled', '撿到一塊小滑雪板！'], ['p09', '朋友在跟你揮手！']],
+  {id: 'snow', name: '雪地森林', hello: '下雪了，好漂亮！', sky: '#b9d8ff', fx: 'snow', pals: ['bear', 'seal', 'deer', 'owl'],
+    finds: [['p20', '朋友在看雪花，打個招呼！'], ['p24', '朋友借你熱水袋暖暖手！'], ['i_sled', '撿到一塊小滑雪板！'], ['p32', '朋友分你一半毛毯！']],
     wet: ['樹上的雪掉下來了！冰冰涼涼', 'wsplash puff'], fall: '雪地滑滑的，滑了一跤！拍拍沒事'},
-  {id: 'night', name: '星星夜路', hello: '晚上的星星好亮！', sky: '#4d4a85,#8b80b8 55%,#f3cfd8', h1: '#8d86bd', h2: '#7a74ab', p1: '#b7a6c9', p2: '#c6b7d6', edge: '#8fae9c', fx: 'glow',
-    far: ['radial-gradient(circle 22px at 83% 28%,#fff1b8 96%,#fff1b844 120%,#0000 170%)', ...[[9, 24], [24, 36], [38, 22], [52, 32], [66, 41], [15, 46], [92, 44], [45, 45]].map(([x, y], i) => `radial-gradient(circle ${i % 3 ? 2 : 3}px at ${x}% ${y}%,#fff 96%,#0000)`)],
-    deco: art.house(52, '#f2a0ae') + art.pine(128, 80, '#7fae9f') + art.lamp(195) + art.house(280, '#9fbbe8') + art.pine(348, 64, '#8fbcae') + art.lamp(395),
-    finds: [['p22', '朋友在看月亮，一起看一下～'], ['p17', '朋友睡著了，小聲一點～'], ['p21', '朋友打了個大哈欠～'], ['i_lamp', '撿到一盞小夜燈！']],
-    wet: ['踩到小水窪，濺得濕答答', 'wsplash'], fall: '路暗暗的，絆了一下，拍拍沒事'}
+  {id: 'night', name: '星星夜路', hello: '晚上的星星好亮！', sky: '#5a55b8', fx: 'glow', pals: ['owl', 'fox', 'cat', 'hedgehog'],
+    finds: [['p22', '朋友在看月亮，一起看一下～'], ['p17', '朋友睡著了，小聲一點～'], ['p34', '朋友抓到螢火蟲，看完就放牠們回家～'], ['i_lamp', '撿到一盞小夜燈！'], ['i_musicbox', '撿到一個音樂盒，叮叮咚～']],
+    wet: ['踩到小水窪，濺得濕答答', 'wsplash'], fall: '路暗暗的，絆了一下，拍拍沒事'},
+  {id: 'sakura', name: '櫻花河邊', hello: '櫻花開了！', sky: '#a5dcff', fx: 'petal', pals: ['duck', 'rabbit', 'deer', 'turtle'],
+    finds: [['i_boat', '河邊漂來一艘小紙船！'], ['i_daifuku', '朋友分你一口草莓大福！'], ['p02', '朋友在樹下曬太陽，好舒服～'], ['p14', '朋友送你一束花！']],
+    wet: ['下起花瓣雨和小雨！濕答答', 'wrain'], fall: '花瓣滑滑的，坐下來了～拍拍沒事'},
+  {id: 'maple', name: '楓葉林', hello: '葉子都變成橘色了！', sky: '#ffd0c4', fx: 'leaf', pals: ['squirrel', 'fox', 'hedgehog', 'deer', 'bear'],
+    finds: [['i_mushroom', '找到一朵小香菇！'], ['y_cone', '撿到一顆松果！'], ['i_book', '長椅上有一本繪本，一起看！'], ['p33', '朋友在放風箏，好高喔！']],
+    wet: ['葉子上的水滴下來了！濕答答', 'wrain'], fall: '踩到一堆葉子，沙沙沙～拍拍沒事'},
+  {id: 'market', name: '小夜市', hello: '哇！好香喔！', sky: '#3f4aa6', pals: ['cat', 'fox', 'owl', 'otter'],
+    finds: [['i_tanghulu', '老闆請你吃糖葫蘆！'], ['i_yamball', '地瓜球剛炸好，好香～'], ['i_mangoice', '一起吃一碗芒果冰！'], ['i_rings', '套圈圈套中了！'], ['i_fruittea', '買一杯水果茶解解渴～']],
+    wet: ['撈金魚的水濺出來了！濕答答', 'wsplash'], fall: '看攤子看得太開心，絆了一下，拍拍沒事'}
 ];
 const GAMES = {
   /* 丟接球：你和牠對打，球不落地能連幾下 */
@@ -2597,16 +2658,16 @@ const GAMES = {
     /* 抽一條路線，不會跟上一次一樣 */
     const road = pick(ROUTES.filter(r => r.id !== S.walkLast)), FINDS = road.finds;
     S.walkLast = road.id; save();
-    g.el.style.background = `linear-gradient(${road.sky})`;
-    for (const [k, v] of Object.entries({h1: road.h1, h2: road.h2, p1: road.p1, p2: road.p2, edge: road.edge})) g.el.style.setProperty('--' + k, v);
+    g.el.style.background = road.sky;
     /* 由遠到近疊上去，企鵝在最前面 */
     const layer = cls => { const d = document.createElement('div'); d.className = cls; g.el.insertBefore(d, g.pet); return d; };
-    const far = layer('wfar'), hills = layer('whills'), sea = road.sea ? layer('wsea') : null, deco = layer('wdeco'), path = layer('wpath');
-    far.style.backgroundImage = road.far.join(','); deco.style.backgroundImage = svgUrl(road.deco);
+    const view = layer('wview'); view.style.backgroundImage = `url(${sprite('bg_' + road.id)})`;
     if (road.fx) layer('wfall ' + road.fx);
     layer('wname').textContent = road.name;
     let held = false, dist = 0, next = 170, thing = null, tx = 0, found = 0, asking = false;
-    const seen = {};
+    const seen = {}; let pal = '';
+    S.pals = S.pals || [];
+    const newPal = () => { const fresh = road.pals.filter(p => !S.pals.includes(p)); return pick(fresh.length ? fresh : road.pals); };   /* 先遇到還沒認識的 */
     /* 手機拿著走路或上下晃，也會往前走（讀得到動作感應才有） */
     let walkUntil = 0, stepAt = 0, mHint = false;
     const goHint = w => motionLive ? '手機拿著走路或上下晃，牠就會' + (w ? '繼續' : '') + '往前走' : '按住畫面，' + (w ? '繼續' : '帶牠') + '往前走';
@@ -2638,18 +2699,21 @@ const GAMES = {
     };
     const pickUp = () => {
       if (!thing || !thing.classList.contains('here')) return;
-      const {type, say} = thing.data; thing.remove(); thing = null; found++; g.n++; sfx.gift(); gHop(g);
+      const {type, say, pal: who} = thing.data; thing.remove(); thing = null; found++; g.n++; sfx.gift(); gHop(g);
       gHearts(g, W() * .5, g.el.clientHeight * .65, 8);
       if (type === 'friend') { score(); return meet(); }
       if (type === 'berry') { S.bag.berry++; talk('撿到草莓！放進口袋（' + S.bag.berry + ' 顆）'); }
       else if (type === 'fish') { S.bag.fish++; talk('撿到鮮魚！放進口袋（' + S.bag.fish + ' 條）'); }
-      else talk(say);
+      else if (type === 'pal') {
+        const first = !S.pals.includes(who); if (first) S.pals.push(who);
+        up('joy', 4); drawMeters(); talk(PALSAY[who]); if (first) toast('認識了新朋友：' + PALS[who]);
+      } else talk(say);
       save(); score(); later();
       if (found % 5 === 0) { gGoal(g); talk('散步好開心！發現好多東西'); }
     };
     /* 下一件事：第一個一定是草莓；小意外每趟各一次 */
     const nextEvent = () => {
-      const pool = [['berry', 35], ['fish', 15], ['friend', 20], ['look', 15], ['rain', 6], ['fall', 6], ['poop', 5]].filter(([k]) => found ? !seen[k] && !(k === 'poop' && P.poop) : k === 'berry');
+      const pool = [['berry', 35], ['fish', 15], ['friend', 16], ['pal', 20], ['look', 18], ['rain', 6], ['fall', 6], ['poop', 5]].filter(([k]) => found ? !seen[k] && !(k === 'poop' && P.poop) : k === 'berry');
       let r = Math.random() * pool.reduce((a, b) => a + b[1], 0);
       return (pool.find(x => (r -= x[1]) < 0) || pool[0])[0];
     };
@@ -2668,9 +2732,7 @@ const GAMES = {
       g.pet.classList.toggle('walking', going && !stopped);
       if (!going || stopped) return;
       dist += 110 * dt;
-      hills.style.backgroundPositionX = -dist * .35 + 'px, ' + (90 - dist * .2) + 'px'; path.style.backgroundPositionX = -dist + 'px';
-      deco.style.backgroundPositionX = -dist * .6 + 'px';
-      if (sea) sea.style.backgroundPositionX = -dist * .15 + 'px, ' + (36 - dist * .1) + 'px, 0';
+      view.style.backgroundPositionX = -dist + 'px';
       if (thing) {
         tx -= 110 * dt; thing.style.left = tx + 'px';
         if (tx <= W() * .34 + g.pet.offsetWidth * .5 + 16) { thing.classList.add('here'); talk('咦？那是什麼～'); sfx.soft(880); gHint('點一下看看'); }
@@ -2678,8 +2740,8 @@ const GAMES = {
         const type = nextEvent();
         if (type === 'rain' || type === 'fall' || type === 'poop') mishap(type);
         else {
-          const [img, say] = type === 'berry' ? ['i_berry', '草莓'] : type === 'fish' ? ['i_fish', '鮮魚'] : type === 'friend' ? ['p05', '朋友'] : pick(FINDS);
-          thing = document.createElement('button'); thing.className = 'wthing'; thing.data = {type, say};
+          const [img, say] = type === 'berry' ? ['i_berry', '草莓'] : type === 'fish' ? ['i_fish', '鮮魚'] : type === 'friend' ? ['p05', '朋友'] : type === 'pal' ? ['f_' + (pal = newPal()), PALS[pal]] : pick(FINDS);
+          thing = document.createElement('button'); thing.className = 'wthing' + (type === 'pal' ? ' pal' : ''); thing.data = {type, say, pal};
           thing.setAttribute('aria-label', say); thing.innerHTML = `<img src="${sprite(img)}" alt="">`;
           tx = W() + 40; thing.style.left = tx + 'px'; thing.style.top = '74%';
           thing.onclick = pickUp; g.el.appendChild(thing);
@@ -2797,11 +2859,11 @@ const GAMES = {
   run(g) {
     g.el.classList.add('run');
     const cv = document.createElement('canvas'), hills = document.createElement('div'), ctx = cv.getContext('2d');
-    cv.className = 'rcv'; hills.className = 'whills rh';
+    cv.className = 'rcv'; hills.className = 'rbg';
     g.el.insertBefore(hills, g.pet); g.el.insertBefore(cv, g.pet);
     const panel = document.createElement('div'); panel.className = 'dmenu'; g.el.appendChild(panel);
     const R = S.run = S.run || {}; R.stars = R.stars || [0, 0, 0, 0, 0];
-    const IM = {}; ['berry', 'fish'].forEach(k => { const i = new Image(); i.src = icon(k); IM[k] = i; });
+    const IM = {}; ['i_berry', 'i_fish', 'g_rock', 'g_spike', 'g_crab', 'g_bee', 'g_spring', 'g_snowball', 'g_raft', 'g_cloud', 'g_flag', 'g_icicle', 'g_igloo', 'g_plat'].forEach(k => { const i = new Image(); i.src = sprite(k); IM[k.slice(2)] = i; });
     /* 關卡：f 平地 b 一排草莓 r 石頭 k 冰刺 h 小洞 p 浮台 c 螃蟹 F 魚 i 冰面 g 小旗子 E 終點 */
     const LEVELS = [
       {n: '草地小路', t: 0, tip: '出發囉！◀ ▶ 跑，跳起來撿高高的魚', s: 'f180 b6,0 r b4,0 h60 f80 p70,100 b4,0 g r b3,0 h70 f60 F c b5,0 R f40 h70 f50 p75,120 g b6,0 c r h80 f60 s b3,0 R F f60 E'},
@@ -2811,11 +2873,11 @@ const GAMES = {
       {n: '星星雲朵', t: 4, air: 1, tip: '在空中再按一次「跳」，可以二段跳！雲朵會消失喔', s: 'f120 b4,0 v3 f40 s F n140 f40 p90,100 B g v4 f40 m170,50 B f30 s b3,0 n150 f40 R B g v4 p100,120 f40 r B m190,60 s F v3 f30 g n150 f30 s B v4 f40 R B m170,55 F f40 E'}
     ];
     const THEMES = [
-      {sky: '#cfeaff,#eef8ff 55%,#fff6fa', h1: '#d9efd2', h2: '#c5e6c4', ground: '#f3d9b8', top: '#a6dc92', pit: '#c9a37a', plat: '#e8c08a'},
-      {sky: '#ffe3ee,#fff2f7 55%,#fffaf0', h1: '#f6d3e0', h2: '#efc3dc', ground: '#f3d9b8', top: '#9fd69c', pit: '#c9a37a', plat: '#f0c2a0'},
-      {sky: '#bfe9ff,#e6f7ff 55%,#fff6dd', h1: '#b9e0ee', h2: '#a2d4e8', ground: '#f7e2b0', top: '#f0cf85', pit: '#74c4e6', plat: '#d9b27a'},
-      {sky: '#bcd4f5,#dbe8fb 55%,#f4f8ff', h1: '#e3ecfa', h2: '#cfdcf3', ground: '#c9dbf3', top: '#ffffff', pit: '#7fa6d8', plat: '#9fbbe0'},
-      {sky: '#b9b6f2,#d9c9f7 55%,#fce6f6', h1: '#c6c0f2', h2: '#d3b9ee', ground: '#a290d8', top: '#ffe08a', pit: '#7c6cc0', plat: '#d9b8f6'}
+      {bg: 'park', sky: '#cfeaff', ground: '#f3d9b8', grass: true, top: '#a6dc92', pit: '#c9a37a', plat: '#e8c08a'},
+      {bg: 'flower', sky: '#ffe3ee', ground: '#f3d9b8', grass: true, top: '#9fd69c', pit: '#c9a37a', plat: '#f0c2a0'},
+      {bg: 'beach', sky: '#bfe9ff', ground: '#f7e2b0', top: '#f0cf85', pit: '#74c4e6', plat: '#d9b27a'},
+      {bg: 'snow', sky: '#bcd4f5', ground: '#c9dbf3', top: '#ffffff', pit: '#7fa6d8', plat: '#9fbbe0'},
+      {bg: 'sky', sky: '#b9b6f2', ground: '#a290d8', top: '#ffe08a', pit: '#7c6cc0', plat: '#d9b8f6'}
     ];
     /* 把一行字變成關卡 */
     const build = def => {
@@ -2878,8 +2940,7 @@ const GAMES = {
       talk('今天想跑哪一關？');
     };
     const start = i => {
-      lv = i; L = build(LEVELS[i]); T = THEMES[LEVELS[i].t]; g.el.style.background = `linear-gradient(${T.sky})`;
-      hills.style.setProperty('--h1', T.h1); hills.style.setProperty('--h2', T.h2);
+      lv = i; L = build(LEVELS[i]); T = THEMES[LEVELS[i].t]; g.el.style.background = T.sky; hills.style.backgroundImage = `url(${sprite('bg_' + T.bg)})`;
       X = 60; Y = 0; VX = VY = 0; ground = true; camX = 0; inv = 0; saved = 60; got = {berry: 0, fish: 0}; lvBerry = 0; drops = []; tm = 0; airLeft = L.air; standOn = null; chaseX = 60 - 330; sprHint = false;
       panel.hidden = true; pads(); score(); st = 'play'; last = Date.now();
       newRound(g); g.paid = false; g.n = 0;
@@ -2926,7 +2987,7 @@ const GAMES = {
       g.pet.style.height = 58 * scale + 'px';
       g.pet.style.left = (X - camX) * scale + 'px'; g.pet.style.bottom = (GH + Y) * scale + 'px';
       g.pet.style.opacity = inv > 0 && Math.floor(inv * 10) % 2 ? .45 : 1;
-      hills.style.backgroundPositionX = -camX * .35 + 'px, ' + (90 - camX * .2) + 'px';
+      hills.style.backgroundPositionX = -camX * scale * .35 + 'px';
     };
     const bonusBerry = (wx, wy, say) => { g.n++; S.bag.berry++; got.berry++; lvBerry++; save(); score(); gHearts(g, (wx - camX) * scale, (GY - wy) * scale, 6); sfx.gift(); talk(say); };
     const update = dt => {
@@ -3015,6 +3076,14 @@ const GAMES = {
     const draw = dpr => {
       const c = ctx; c.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0); c.clearRect(0, 0, W, 360);
       const sx = x => x - camX;
+      /* 畫一張圖：x 是中間、y 是底部、w 是寬度；sy 壓扁、flip 左右翻、rot 轉（繞著中心） */
+      const pic = (k, x, y, w, {sy = 1, flip = false, rot = 0} = {}) => {
+        const im = IM[k]; if (!im.complete || !im.naturalWidth) return;
+        const h = w * im.naturalHeight / im.naturalWidth; c.save();
+        if (rot) { c.translate(x, y - h / 2); c.rotate(rot); c.drawImage(im, -w / 2, -h / 2, w, h); }
+        else { c.translate(x, y); c.scale(flip ? -1 : 1, sy); c.drawImage(im, -w / 2, -h, w, h); }
+        c.restore();
+      };
       c.fillStyle = T.pit; c.fillRect(0, GY, W, GH);
       for (const [a, b] of L.ground) {
         if (b < camX - 20 || a > camX + W + 20) continue;
@@ -3025,65 +3094,48 @@ const GAMES = {
       for (const [a, b] of L.ice) { c.fillStyle = '#6fc3f5'; c.fillRect(sx(a), GY, b - a, 9); c.fillStyle = '#ffffffaa'; for (let x = a + 14; x < b - 20; x += 48) c.fillRect(sx(x), GY + 2, 22, 3); }
       for (const p of L.plats) {
         const x = sx(p.x), y = GY - p.h;
+        if (T.grass) { const ph = (p.w + 10) * 137 / 260; pic('plat', x + p.w / 2, y - ph * .2 + ph, p.w + 10); continue; }
         c.fillStyle = T.plat; c.beginPath(); c.moveTo(x + 7, y); c.arcTo(x + p.w, y, x + p.w, y + 16, 7); c.arcTo(x + p.w, y + 16, x, y + 16, 7); c.arcTo(x, y + 16, x, y, 7); c.arcTo(x, y, x + p.w, y, 7); c.fill();
         c.fillStyle = '#00000018'; c.fillRect(x + 6, y + 11, p.w - 12, 5);
         c.fillStyle = '#ffffff66'; c.fillRect(x + 8, y + 3, p.w - 16, 3);
       }
       for (const f of L.flags) {
-        const x = sx(f.x); c.fillStyle = '#e6d3b8'; c.fillRect(x - 2, GY - 52, 4, 52);
-        c.fillStyle = f.up ? '#f2879f' : '#b9b3ad'; c.beginPath(); c.moveTo(x + 2, GY - 52); c.lineTo(x + 28, GY - (f.up ? 44 : 36)); c.lineTo(x + 2, GY - (f.up ? 34 : 24)); c.fill();
+        c.globalAlpha = f.up ? 1 : .55; pic('flag', sx(f.x) + 14, GY + 3, f.up ? 48 : 40); c.globalAlpha = 1;
       }
-      { const x = sx(L.goal); c.fillStyle = '#fff2c9'; c.fillRect(x - 3, GY - 110, 6, 110); c.fillStyle = '#ffc94d'; c.beginPath(); c.moveTo(x + 3, GY - 110); c.lineTo(x + 52, GY - 92 + Math.sin(tm * 5) * 3); c.lineTo(x + 3, GY - 72); c.fill();
-        c.fillStyle = '#fff'; c.font = '16px sans-serif'; c.fillText('★', x + 14, GY - 88); }
+      pic('igloo', sx(L.goal) + 60, GY + 6, 130); pic('flag', sx(L.goal) + 4, GY + 3, 56, {sy: 1 + Math.sin(tm * 5) * .03});
       for (const hz of L.hz) {
         const x = sx(hz.x); if (x < -40 || x > W + 40) continue;
-        if (hz.t === 'rock') { c.fillStyle = '#a9a4ae'; c.beginPath(); c.moveTo(x - 16, GY); c.quadraticCurveTo(x - 18, GY - 22, x - 4, GY - 26); c.quadraticCurveTo(x + 14, GY - 28, x + 16, GY); c.fill(); c.fillStyle = '#ffffff55'; c.beginPath(); c.ellipse(x - 5, GY - 16, 5, 3, -.5, 0, 7); c.fill(); }
-        else { for (const dx of [-10, 0, 10]) { c.fillStyle = '#8fd0ff'; c.beginPath(); c.moveTo(x + dx - 8, GY); c.lineTo(x + dx, GY - (dx ? 20 : 28)); c.lineTo(x + dx + 8, GY); c.fill(); c.fillStyle = '#fff'; c.fillRect(x + dx - 2, GY - (dx ? 14 : 20), 2, 8); } }
+        pic(hz.t === 'rock' ? 'rock' : 'spike', x, GY + 5, hz.t === 'rock' ? (hz.h > 30 ? 58 : 38) : 44);
       }
       for (const cr of L.crabs) {
         if (!cr.alive) continue; const x = sx(cr.x); if (x < -40 || x > W + 40) continue;
-        const wig = Math.sin(tm * 14) * 2;
-        c.fillStyle = '#f2796b'; c.beginPath(); c.ellipse(x, GY - 9, 15, 10, 0, 0, 7); c.fill();
-        c.beginPath(); c.arc(x - 17, GY - 17 + wig, 6, 0, 7); c.arc(x + 17, GY - 17 - wig, 6, 0, 7); c.fill();
-        c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 5, GY - 20, 4, 0, 7); c.arc(x + 5, GY - 20, 4, 0, 7); c.fill();
-        c.fillStyle = '#5b4744'; c.beginPath(); c.arc(x - 5, GY - 20, 2, 0, 7); c.arc(x + 5, GY - 20, 2, 0, 7); c.fill();
-        c.strokeStyle = '#f2796b'; c.lineWidth = 2; for (const dx of [-9, -3, 3, 9]) { c.beginPath(); c.moveTo(x + dx, GY - 2); c.lineTo(x + dx + (dx < 0 ? -4 : 4), GY + 2 + (dx % 2 ? wig : -wig) / 2); c.stroke(); }
+        pic('crab', x, GY + 3 - Math.abs(Math.sin(tm * 9)) * 3, 44);
       }
       for (const sp of L.springs) {
         const x = sx(sp.x); if (x < -40 || x > W + 40) continue; const q = sp.bump > 0 ? .55 : 1;
-        c.strokeStyle = '#6fbf73'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, GY); c.lineTo(x, GY - 16 * q); c.stroke();
-        c.fillStyle = '#ff9ec0'; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; c.beginPath(); c.arc(x + Math.cos(a) * 9, GY - 22 * q + Math.sin(a) * 9 * q, 7.5, 0, 7); c.fill(); }
-        c.fillStyle = '#ffd76a'; c.beginPath(); c.arc(x, GY - 22 * q, 6.5, 0, 7); c.fill();
+        pic('spring', x, GY + 4, 50, {sy: q});
       }
       for (const m of L.mp) {
         if (m.x === undefined) continue; const x = sx(m.x), y = GY - m.h; if (x < -90 || x > W + 90) continue;
         if (m.kind === 'y') { c.strokeStyle = '#ffffffaa'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 10, y); c.lineTo(x + 10, y - 40); c.moveTo(x + m.w - 10, y); c.lineTo(x + m.w - 10, y - 40); c.stroke(); }
-        c.fillStyle = '#c99a62'; c.beginPath(); c.moveTo(x + 7, y); c.arcTo(x + m.w, y, x + m.w, y + 16, 7); c.arcTo(x + m.w, y + 16, x, y + 16, 7); c.arcTo(x, y + 16, x, y, 7); c.arcTo(x, y, x + m.w, y, 7); c.fill();
-        c.fillStyle = '#e2bc86'; c.fillRect(x + 6, y + 3, m.w - 12, 3); c.fillStyle = '#00000020'; for (let k = 1; k < 4; k++) c.fillRect(x + k * m.w / 4, y + 6, 2, 10);
+        { const rw = m.w + 12; pic('raft', x + m.w / 2, y - 4 + rw * 116 / 260, rw); }
       }
       for (const p of L.cl) {
         const x = sx(p.x), y = GY - p.h; if (x < -90 || x > W + 90) continue;
         c.globalAlpha = p.solid ? (p.warn && Math.floor(tm * 10) % 2 ? .45 : .95) : .22;
-        c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x + p.w / 2, y + 9, p.w / 2, 11, 0, 0, 7); c.arc(x + 18, y + 4, 12, 0, 7); c.arc(x + p.w - 20, y + 3, 13, 0, 7); c.fill(); c.globalAlpha = 1;
+        pic('cloud', x + p.w / 2, y - 5 + (p.w + 14) * 103 / 260, p.w + 14); c.globalAlpha = 1;
       }
       for (const b of L.bees) {
-        if (!b.alive) continue; const x = sx(b.x), y = GY - b.y; if (x < -40 || x > W + 40) continue; const fl = Math.sin(tm * 40) * 3;
-        c.fillStyle = '#ffffffcc'; c.beginPath(); c.ellipse(x - 5, y - 11 + fl, 6, 9, -.4, 0, 7); c.ellipse(x + 6, y - 11 - fl, 6, 9, .4, 0, 7); c.fill();
-        c.fillStyle = '#ffd24d'; c.beginPath(); c.ellipse(x, y, 15, 11, 0, 0, 7); c.fill();
-        c.fillStyle = '#5b4744'; c.fillRect(x - 5, y - 10, 4, 20); c.fillRect(x + 3, y - 9, 4, 18);
-        c.beginPath(); c.arc(x - 9, y - 2, 2, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 10, y - 3, 1, 0, 7); c.fill();
+        if (!b.alive) continue; const x = sx(b.x), y = GY - b.y; if (x < -40 || x > W + 40) continue;
+        pic('bee', x, y + 20 + Math.sin(tm * 30), 40, {flip: Math.cos(tm * b.sp + b.ph) > 0});
       }
       for (const ic of L.ics) {
         const x = sx(ic.x); if (x < -40 || x > W + 40) continue;
         if (ic.st === 'gone') { if (ic.crash > 0) { c.fillStyle = '#bfe3ff'; for (let k = -2; k <= 2; k++) c.fillRect(x + k * 7, GY - 6 - Math.abs(k), 4, 6); } continue; }
         const jit = ic.st === 'shake' ? Math.sin(tm * 70) * 2 : 0, top = GY - ic.y - 30;
-        if (ic.st !== 'fall') { c.fillStyle = '#d6e9ff'; c.fillRect(x - 22, top - 8, 44, 9); }
-        c.fillStyle = '#8fd0ff'; c.beginPath(); c.moveTo(x - 12 + jit, top); c.lineTo(x + 12 + jit, top); c.lineTo(x + jit, GY - ic.y); c.fill(); c.fillStyle = '#fff'; c.fillRect(x - 5 + jit, top + 3, 2, 14);
+        pic('icicle', x + jit, top + 34, 50);
       }
-      const ball = (x, y, r, rot) => {
-        c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = '#c9d9ee'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r - 1.5, 0, 7); c.stroke();
-        c.fillStyle = '#dbe7f7'; for (let k = 0; k < 3; k++) { const a = rot + k * 2.1; c.beginPath(); c.arc(x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, r * .16, 0, 7); c.fill(); }
-      };
+      const ball = (x, y, r, rot) => pic('snowball', x, y + r * .96, r * 2, {rot});
       for (const b of L.balls) if (b.active) { const x = sx(b.x); if (x > -40 && x < W + 40) ball(x, GY - 17, 17, b.rot); }
       if (L.chase) {
         const x = sx(chaseX), r = 78, rot = tm * 3; ball(x, GY - r + 10, r, rot);
@@ -3897,7 +3949,8 @@ if (!reduce) (function loop() {
 
 /* 每天第一次來：累計天數（不用連續），送來訪禮物 */
 if (S.last !== today()) { S.visits++; S.last = today(); save(); }
-STK.forEach(s => { const [k, n] = s[3].split(':'); if (k === 'visit' && S.visits >= +n) gift(s[0]); });
+/* 天數到了就送；抱抱、呼吸、丟煩惱的次數如果早就超過（後來才加的貼圖），也補送 */
+STK.forEach(s => { const [k, n] = s[3].split(':'), c = {visit: S.visits, hug: S.hugs, breath: S.breaths, worry: S.worries}[k]; if (c >= +n) gift(s[0]); });
 
 /* ===== 企鵝教室：玩家當老師，小企鵝當學生。每件事都順順的，做完給一點點小魚乾 ===== */
 const SC = S.school = Object.assign({note: -1, noteKid: 0, noteDay: '', seen: [], from: {}, board: '', own: {}, hide: {}, hwSeen: []}, S.school || {});
@@ -3912,7 +3965,11 @@ const sLater = (f, ms) => sTimers.push(setTimeout(f, ms));
 const sEvery = (f, ms) => sTimers.push(setInterval(f, ms));
 const chime = (notes, gap = .42, type = 'triangle', vol = .11) => { if (S.sfx) notes.forEach((f, i) => tone(f, i * gap, 1.1, type, vol, 0, true)); };
 const greet = () => { const h = new Date().getHours(); return h < 11 && h >= 5 ? '早安' : h < 18 && h >= 5 ? '午安' : '晚安'; };
-function sFish(why) { F.n++; save(); $('sFishN').textContent = F.n; drawFish(); sfx.gift(); toast('得到 1 條小魚乾・' + why); }
+function sFish(why) {
+  F.n++; SC.times = (SC.times || 0) + 1; save(); $('sFishN').textContent = F.n; drawFish(); sfx.gift(); toast('得到 1 條小魚乾・' + why);
+  const got = STK.filter(s => s[3].startsWith('school:') && SC.times >= +s[3].slice(7) && unlock(s[0])).map(s => s[1]);   /* 老師系列貼圖 */
+  if (got.length) setTimeout(() => toast('貼圖本多了一張：' + got.join('、')), 2600);
+}
 
 /* 小圖示（教室道具） */
 const ico = d => `<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
@@ -3945,7 +4002,15 @@ const DECOR = [
   ['lockers', '書包櫃', 12, 'back'], ['piano', '小鋼琴', 15, 'back'],
   ['books', '繪本小山', 10, 'side'],
   ['teddy', '小熊玩偶', 10, 'floorL'],
-  ['sunflower', '向日葵', 10, 'floorR'], ['xtree', '小聖誕樹', 15, 'floorR']
+  ['sunflower', '向日葵', 10, 'floorR'], ['xtree', '小聖誕樹', 15, 'floorR'],
+  ['raincloud', '雲朵雨滴吊飾', 10, 'ceil'], ['planes', '紙飛機吊飾', 10, 'ceil'],
+  ['sunclock', '太陽時鐘', 8, 'wallA'], ['whale', '鯨魚海報', 10, 'wallB'], ['bluecurtain', '水藍窗簾', 12, 'window'],
+  ['slide', '大象溜滑梯', 15, 'back'], ['castle', '積木城堡', 12, 'back'],
+  ['turtle', '烏龜的家', 12, 'side'], ['xylo', '木琴和鈴鼓', 10, 'side'], ['pens', '筆筒檯燈', 8, 'side'],
+  ['beanbag', '懶骨頭椅', 10, 'floorL'], ['scope', '望遠鏡', 12, 'floorR'],
+  /* 過年 */
+  ['lantern', '紅燈籠', 8, 'wallA'], ['cracker', '鞭炮串', 8, 'wallA'], ['fishluck', '年年有魚', 8, 'wallA'], ['papercut', '小羊窗花', 10, 'wallB'],
+  ['plum', '梅花瓶', 10, 'side'], ['sheep', '小羊玩偶', 10, 'floorL'], ['kumquat', '金桔樹', 12, 'floorR']
 ];
 /* 教室裡擺東西的位置，每個位置一次擺一樣 */
 const SPOTS = [['ceil', '天花板'], ['wallA', '黑板左上'], ['wallB', '黑板左邊'], ['window', '窗戶'], ['back', '後面靠牆'], ['side', '窗戶下面'], ['floorL', '左前角'], ['floorR', '右前角']];
@@ -4507,7 +4572,7 @@ function yStop() {
 function whistle() { yTone(1900, 0, .12, 'square', .03); yTone(1900, .16, .3, 'square', .03); }
 
 /* 跑操場：28 步一圈，大家跟在後面跑 */
-const LAP = 28, TRK = {cx: 50, cy: 30, rx: 38, ry: 15.5};
+const LAP = 28, TRK = {cx: 50, cy: 32, rx: 41, ry: 15.5};
 let yr = null;
 function yStartRun() {
   yStop(); yMode = 'run'; whistle();
@@ -4547,7 +4612,7 @@ function runLoop() {
 
 /* 投籃：一輪 5 顆，用滑的或用投的 */
 let shoot = null;
-const YBALL = '<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2"><circle cx="20" cy="20" r="18" fill="#ffa25e"/><path d="M2 20h36M20 2v36M8 7c6 7 6 19 0 26M32 7c-6 7-6 19 0 26" fill="none" stroke-width="1.6"/><path d="M10 13q4-5 9-6" stroke="#fff" fill="none" opacity=".7"/></svg>';
+const YBALL = `<img src="${sprite('y_ball')}" alt="">`;
 function startShoot() {
   yStop(); yMode = 'shoot'; yscene.classList.add('court'); whistle();
   shoot = {n: 0, made: 0, busy: false, pts: [], peak: 0, peakT: 0};
@@ -4822,22 +4887,18 @@ function jrLoop() {
 /* ===== 搖樹撿果子：搖一搖大樹，果子掉下來，小朋友跑去撿 ===== */
 const TRGOAL = 10, mon = new Date().getMonth() + 1, SEASON = mon === 12 || mon <= 2 ? 'snow' : mon >= 9 ? 'leafO' : 'leafG';
 const ITEM = {
-  apple: '<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2.4" stroke-linejoin="round"><path d="M20 12c-4-3-14-3-15 7-1 9 7 17 15 15 8 2 16-6 15-15-1-10-11-10-15-7z" fill="#f2796b"/><path d="M20 12c0-4 1-7 4-9" fill="none"/><path d="M22 7c4-4 9-3 10-1-3 3-7 3-10 1z" fill="#8fcf7a" stroke-width="1.8"/><ellipse cx="12" cy="20" rx="2.5" ry="4.5" fill="#fff" stroke="none" opacity=".55"/></svg>',
-  cherry: '<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2.2" stroke-linejoin="round"><path d="M13 27c2-10 6-17 14-22M28 26c-1-9-1-15-1-21" fill="none"/><circle cx="12" cy="29" r="7.5" fill="#ef5f6c"/><circle cx="28" cy="29" r="7.5" fill="#ef5f6c"/><circle cx="9.5" cy="26.5" r="1.8" fill="#fff" stroke="none" opacity=".7"/><circle cx="25.5" cy="26.5" r="1.8" fill="#fff" stroke="none" opacity=".7"/></svg>',
-  pine: '<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2.2" stroke-linejoin="round"><path d="M20 4c7 4 11 11 10 19-1 8-5 13-10 14-5-1-9-6-10-14C9 15 13 8 20 4z" fill="#c98f5f"/><path d="M13 15q7 4 14 0M11 22q9 5 18 0M12 29q8 4 16 0" fill="none" stroke-width="1.6"/></svg>',
+  apple: () => `<img src="${sprite('y_apple')}" alt="">`,
+  cherry: () => `<img src="${sprite('y_cherry')}" alt="">`,
+  pine: () => `<img src="${sprite('y_cone')}" alt="">`,
   leafG: '<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2" stroke-linejoin="round"><path d="M6 32C6 16 18 6 34 6c0 16-10 28-28 26z" fill="#9fd69c"/><path d="M8 30L26 13" fill="none" stroke-width="1.5"/></svg>',
   leafO: '<svg viewBox="0 0 40 40" stroke="#7a5a50" stroke-width="2" stroke-linejoin="round"><path d="M6 32C6 16 18 6 34 6c0 16-10 28-28 26z" fill="#f6b26b"/><path d="M8 30L26 13" fill="none" stroke-width="1.5"/></svg>',
   snow: '<svg viewBox="0 0 40 40"><circle cx="15" cy="22" r="9" fill="#fff"/><circle cx="25" cy="20" r="10" fill="#fff"/><circle cx="20" cy="14" r="8" fill="#fff"/></svg>',
   fish: () => `<img src="${sprite('i_dried')}" alt="">`
 };
 const TREE = () => `<svg viewBox="0 0 200 220" stroke="#7a5a50" stroke-width="3.5" stroke-linejoin="round">
-  <path d="M88 218c4-30 4-60 2-92l-16-22 10-3 12 14c2-12 4-20 2-30h12c-2 12 0 22 2 30l12-14 10 3-16 22c-2 32-2 62 2 92z" fill="#c49067"/>
-  <g stroke-width="7"><circle cx="60" cy="96" r="44"/><circle cx="140" cy="96" r="44"/><circle cx="100" cy="62" r="52"/><circle cx="100" cy="112" r="40"/></g>
-  <g stroke="none" fill="${SEASON === 'leafO' ? '#f2c46b' : '#9fd69c'}"><circle cx="60" cy="96" r="44"/><circle cx="140" cy="96" r="44"/><circle cx="100" cy="62" r="52"/><circle cx="100" cy="112" r="40"/></g>
-  <g fill="none" stroke="${SEASON === 'leafO' ? '#e0a94e' : '#7fc07c'}" stroke-width="3" stroke-linecap="round"><path d="M40 112q14 10 30 4M128 116q14 6 28-4M86 84q14 8 28 0"/></g>
-  <path d="M60 52c-20 6-30 26-28 44M100 10c-20 2-36 16-42 34" fill="none" stroke="#fff" stroke-width="5" opacity=".45"/>
-  ${SEASON === 'snow' ? '<g fill="#fff" stroke-width="2.5"><path d="M56 22c18-16 70-18 92 2-20-4-30 4-46 2-16-2-28-8-46-4z"/><path d="M20 80c8-14 30-20 44-14-10 2-18 8-26 10-8 2-12 0-18 4z"/><path d="M142 60c14-6 32 0 40 14-10-4-18-2-26-4-6-2-10-8-14-10z"/></g>' : ''}
-  <g fill="#ef5f6c" stroke-width="2.5"><circle cx="70" cy="80" r="7"/><circle cx="122" cy="58" r="7"/><circle cx="148" cy="104" r="7"/><circle cx="92" cy="118" r="7"/><circle cx="44" cy="110" r="7"/></g>
+  <image href="${sprite('y_tree')}" x="0" y="20" width="200" height="200"${SEASON === 'leafO' ? ' style="filter:sepia(.45) hue-rotate(-22deg) saturate(1.7)"' : ''}/>
+  ${SEASON === 'snow' ? '<g fill="#fff" stroke="#b9c9e2" stroke-width="2.5"><path d="M56 47C62 20 130 12 146 42C136 53 128 44 118 50C108 58 98 47 88 53C78 60 66 50 56 47z"/><path d="M9 92C13 66 36 51 50 55C53 66 43 66 38 74C32 84 20 81 9 92z"/><path d="M151 49C172 46 193 64 197 90C187 86 178 81 172 73C166 64 156 62 151 49z"/></g>' : ''}
+  ${[[62, 92], [118, 66], [146, 112], [92, 128], [34, 122]].map(([x, y]) => `<image href="${sprite('y_apple')}" x="${x - 11}" y="${y - 11}" width="22" height="22"/>`).join('')}
 </svg>`;
 let tr = null;
 const TRX = [12, 28, 44, 58, 74, 90];
@@ -4900,7 +4961,7 @@ function collect(el, x, isFish) {
 function bird() {
   const r = $('yTree').getBoundingClientRect(), s = yscene.getBoundingClientRect(), b = document.createElement('div');
   b.className = 'yitem ybird';
-  b.innerHTML = '<svg viewBox="0 0 40 30" stroke="#7a5a50" stroke-width="2" stroke-linejoin="round"><path d="M6 18c0-8 8-12 16-10 6 1 10 6 12 10-4 6-12 8-18 7-6 0-10-3-10-7z" fill="#8fd3ee"/><path d="M16 14c4-8 10-10 14-8-2 6-8 10-14 8z" fill="#bfe6ff"/><circle cx="12" cy="15" r="1.6" fill="#7a5a50" stroke="none"/><path d="M5 17l-4 2 4 1" fill="#ffd36b" stroke-width="1.5"/></svg>';
+  b.innerHTML = `<img src="${sprite('y_bird')}" alt="">`;
   yscene.appendChild(b);
   const x = r.left - s.left + r.width * .5, y = r.top - s.top + r.height * .25;
   b.animate([{transform: `translate(${x}px,${y}px) translate(-50%,-50%) scale(-1,1)`}, {transform: `translate(${s.width + 40}px,${-30}px) translate(-50%,-50%) scale(-1,1)`}], {duration: 1800, easing: 'ease-in', fill: 'forwards'}).onfinish = () => b.remove();
